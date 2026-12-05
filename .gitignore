@@ -1,6 +1,6 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
+# Dependencies
 /node_modules
 /.pnp
 .pnp.*
@@ -10,38 +10,75 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# Build and test output
 /coverage
 /.taste-skill/
 /.cache/
 /shots/
-
-# next.js
 /.next/
 /out/
-
-# production
 /build
+/test-results/
+/playwright-report/
+*.tsbuildinfo
+next-env.d.ts
 
-# misc
-.DS_Store
-*.pem
-/$null
-
-# debug
+# Logs and debug output
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+/$null
 
-# env files (can opt-in for committing if needed)
+# Environment files
+# Keep the empty templates, but never commit local or deployment values.
+.env
 .env*
 !.env.example
+!.env.sample
+.env.local.*
+*.env.local
+*.env.*.local
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
 
-# vercel
-.vercel
+# Credentials, certificates, and local auth files
+*.key
+*.pem
+*.crt
+*.cer
+*.der
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.secret
+*.secrets
+.npmrc
+.netrc
+_netrc
+/credentials/
+/secrets/
+credentials*.json
+service-account*.json
+
+# Supabase CLI state and local database artifacts
+/.supabase/
+/supabase/.temp/
+/supabase/.branches/
+*.local.db
+
+# Vercel, Netlify, Cloudflare, and local runtime state
+/.vercel/
 /.netlify/
+/.wrangler/
+.dev.vars
+.dev.vars.*
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
