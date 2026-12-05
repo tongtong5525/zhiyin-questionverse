@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>重新认识 · 知因</title>
+<link rel="stylesheet" href="css/theme.css" />
+<style>
+  .node-panel {
+    position: fixed;
+    right: 34px;
+    top: 108px;
+    width: 356px;
+    max-height: calc(100vh - 210px);
+    z-index: 25;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: linear-gradient(158deg, rgba(16, 30, 58, 0.9), rgba(5, 11, 26, 0.96));
+    backdrop-filter: blur(20px);
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transform: translateX(20px);
+    pointer-events: none;
+    transition: all 0.5s var(--ease);
+    overflow: hidden;
+  }
+  .node-panel.open { opacity: 1; transform: none; pointer-events: auto; }
+  .node-panel .body { padding: 22px 22px 20px; max-height: calc(100vh - 210px); overflow-y: auto; }
+  .node-panel .kind {
+    font-size: 10px;
+    letter-spacing: 0.26em;
+    color: var(--gold-3);
+  }
+  .node-panel h3 {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.55;
+    margin: 10px 0 8px;
+    color: #f2eee3;
+    padding-right: 20px;
+  }
+  .node-panel p { font-size: 12px; line-height: 1.9; color: var(--muted); }
+  .node-panel .row {
+    margin-top: 18px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .node-panel .close {
+    position: absolute;
+    top: 12px; right: 14px;
+    color: var(--dim);
+    font-size: 14px;
+  }
+  .node-panel .close:hover { color: var(--gold-2); }
+  @media (max-width: 900px) {
+    .node-panel { left: 12px; right: 12px; width: auto; top: auto; bottom: 78px; max-height: 46vh; }
+    .node-panel .body { max-height: 46vh; }
+  }
+</style>
+</head>
+<body class="s06">
+  <canvas id="stage"></canvas>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <div class="narrative" id="narrative"></div>
+
+  <aside class="node-panel" id="nodePanel">
+    <button class="close" id="npClose">✕</button>
+    <div class="body" id="npBody"></div>
+  </aside>
+
+  <div class="tools">
+    <button class="tool" id="favCount"><span>我的收藏</span><span class="n" id="favN">0</span></button>
+    <button class="tool" id="saveBtn">保存本次探索</button>
+    <button class="tool" id="endBtn">结束本次探索</button>
+  </div>
+
+  <script type="module" src="js/stage06.js"></script>
+</body>
+</html>

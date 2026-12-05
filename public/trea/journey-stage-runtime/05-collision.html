@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>观点碰撞 · 知因</title>
+<link rel="stylesheet" href="css/theme.css" />
+<style>
+  .device-hint {
+    position: fixed;
+    top: 118px;
+    z-index: 18;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--dim);
+    text-align: center;
+    pointer-events: none;
+  }
+  .device-hint .who {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: rgba(226, 220, 205, 0.8);
+  }
+  .device-hint.left { left: 11%; }
+  .device-hint.right { right: 11%; }
+  @media (max-width: 900px) {
+    .device-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="scene-head">
+    <div class="eyebrow fade-in">阶段 05 · 观点碰撞</div>
+    <h1 class="fade-in delay-1">同一件事，<br /><span class="thin">为什么</span>会有不同答案？</h1>
+    <p class="desc fade-in delay-2">
+      两侧装置分别承载一个真实公开观点。它们会同时亮起、彼此靠近——
+      但不会替你把任何一方说服。
+    </p>
+  </header>
+
+  <div class="device-hint left">观 点 装 置 · 金<span class="who" id="capL">等待选择</span></div>
+  <div class="device-hint right">观 点 装 置 · 蓝紫<span class="who" id="capR">等待选择</span></div>
+
+  <div class="guide" id="guide">
+    <div class="line">选择两个观点，看看它们之间有什么不同</div>
+    <div class="sub">观点均来自本次真实来源 · 来源形态按接口原样显示</div>
+  </div>
+
+  <div class="pick-rail" id="rail"></div>
+
+  <div class="compare" id="compare">
+    <div class="verdict" id="verdict"></div>
+    <div class="compare-body">
+      <div class="dims" id="dims"></div>
+      <div class="dim-view" id="dimView"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/stage05.js"></script>
+</body>
+</html>

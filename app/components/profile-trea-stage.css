@@ -1,0 +1,33 @@
+html:has(body > .profile-trea-stage),
+body:has(> .profile-trea-stage) {
+  width: 100%;
+  min-height: 100%;
+  background: #060a18;
+}
+
+body:has(> .profile-trea-stage) > .site-footer {
+  display: none;
+}
+
+.profile-trea-stage {
+  position: relative;
+  width: 100%;
+  min-height: calc(100dvh - 78px);
+  margin-top: 0;
+  background: #060a18;
+}
+
+.profile-trea-frame {
+  width: 100%;
+  min-height: calc(100dvh - 78px);
+  display: block;
+  border: 0;
+  background: #060a18;
+}
+
+@media (max-width: 620px) {
+  .profile-trea-stage,
+  .profile-trea-frame {
+    min-height: calc(100dvh - 66px);
+  }
+}

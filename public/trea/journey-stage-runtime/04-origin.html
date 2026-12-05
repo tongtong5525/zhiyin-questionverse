@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>成因探索 · 知因</title>
+<link rel="stylesheet" href="css/theme.css" />
+<style>
+  .floating-back {
+    position: fixed;
+    left: 38px;
+    bottom: 100px;
+    z-index: 26;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.5s var(--ease);
+    pointer-events: none;
+  }
+  .floating-back.show { opacity: 1; transform: none; pointer-events: auto; }
+  .readout {
+    position: fixed;
+    right: 40px;
+    top: 108px;
+    z-index: 20;
+    text-align: right;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--dim);
+    line-height: 2;
+    pointer-events: none;
+  }
+  .readout b { display: block; font-family: var(--serif); font-size: 13px; letter-spacing: 0.12em; color: var(--gold-3); font-weight: 400; }
+  .factor-empty {
+    position: fixed;
+    z-index: 26;
+    left: 50%;
+    bottom: 165px;
+    width: min(460px, calc(100vw - 36px));
+    padding: 19px 21px;
+    border: 1px solid rgba(216, 181, 120, 0.28);
+    border-radius: 16px;
+    background: rgba(7, 14, 29, 0.9);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    text-align: center;
+    transform: translateX(-50%);
+  }
+  .factor-empty[hidden] { display: none; }
+  .factor-empty span {
+    color: var(--gold-3);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+  }
+  .factor-empty h2 {
+    margin: 9px 0 7px;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--cream);
+  }
+  .factor-empty p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+  }
+  .scene-head .eyebrow {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: .28em;
+  }
+  .scene-head h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 2.8vw, 40px);
+    font-weight: 200;
+    line-height: 1.42;
+    letter-spacing: .1em;
+  }
+  .scene-head .desc {
+    max-width: 310px;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 2;
+    letter-spacing: .12em;
+  }
+  .panel h2 {
+    font-weight: 300;
+    letter-spacing: .08em;
+  }
+  @media (max-width: 900px) {
+    .floating-back { left: 16px; bottom: 150px; }
+    .readout { right: 18px; top: 78px; }
+    .factor-empty { bottom: 136px; padding: 16px 17px; }
+  }
+</style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="scene-head">
+    <div class="eyebrow fade-in">阶段 04 · 成因探索</div>
+    <h1 class="fade-in delay-1">这件事<br /><span class="thin">为什么</span>会发生？</h1>
+    <p class="desc fade-in delay-2">
+      机械装置上的每一枚标记，都是一条被文献支撑的成因。
+      它们之间的轨道，表示影响的方向——而不是相关就等于因果。
+    </p>
+  </header>
+
+  <div class="readout" id="readout">
+    <b>星际机械实验室</b>
+    成因节点 · <span id="nodeCount">--</span>
+  </div>
+
+  <section class="factor-empty" id="factorEmpty" hidden>
+    <span>SOURCE INSUFFICIENT</span>
+    <h2>当前来源不足以生成成因节点</h2>
+    <p>没有与当前问题直接匹配、可回查的因素。下方仍可继续前往观点碰撞，或返回时代回声核对来源。</p>
+  </section>
+
+  <aside class="panel" id="panel">
+    <button class="close" id="panelClose" aria-label="关闭">✕</button>
+    <div class="panel-scroll" id="panelBody"></div>
+  </aside>
+
+  <button class="btn floating-back" id="backBtn">← 返回整体装置</button>
+
+  <div class="guide" id="guide">
+    <div class="line">拖动以观察装置，点击轨道上的成因节点</div>
+    <div class="sub">滚轮拉近 · 双指缩放 · 点击聚焦</div>
+  </div>
+
+  <script type="module" src="js/stage04.js"></script>
+</body>
+</html>

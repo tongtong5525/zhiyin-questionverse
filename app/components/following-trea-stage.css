@@ -1,0 +1,39 @@
+html:has(body > .following-trea-stage),
+body:has(> .following-trea-stage) {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #04060e;
+}
+
+body:has(> .following-trea-stage) > .site-footer {
+  display: none;
+}
+
+.following-trea-stage {
+  position: fixed;
+  z-index: 100;
+  top: 78px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100dvh - 78px);
+  overflow: hidden;
+  background: #04060e;
+}
+
+.following-trea-frame {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+  background: #04060e;
+}
+
+@media (max-width: 620px) {
+  .following-trea-stage {
+    top: 66px;
+    height: calc(100dvh - 66px);
+  }
+}

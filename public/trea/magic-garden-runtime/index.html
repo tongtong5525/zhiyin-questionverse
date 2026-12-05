@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>魔法庭院 · 知因</title>
+  <meta name="description" content="每一次探索，都会在星辰之树上留下新的光。" />
+  <meta name="theme-color" content="#04060f" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.addEventListener('DOMContentLoaded', function () {
+        var text = document.querySelector('.veil-text');
+        if (text) text.textContent = '请通过本地服务器打开此页面';
+      });
+    }
+    window.showGardenFallback = function (message) {
+      var fallback = document.getElementById('sceneFallback');
+      var detail = document.getElementById('sceneFallbackText');
+      if (!fallback) return;
+      if (detail && message) detail.textContent = message;
+      fallback.hidden = false;
+      document.body.classList.add('has-scene-error');
+    };
+    window.addEventListener('error', function (event) {
+      if (!window.__gardenReady) {
+        window.showGardenFallback(
+          event.message || '庭院资源没有完整载入，请返回知因后重试。'
+        );
+      }
+    });
+    window.addEventListener('unhandledrejection', function (event) {
+      if (!window.__gardenReady) {
+        var reason = event.reason;
+        window.showGardenFallback(
+          reason && reason.message
+            ? reason.message
+            : '庭院资源没有完整载入，请返回知因后重试。'
+        );
+      }
+    });
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.min.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="is-ending">
+  <div id="scene" class="scene"></div>
+
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <section class="ending" id="ending" aria-labelledby="endingTitle">
+    <div class="ending-brand">
+      <span class="ending-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none">
+          <ellipse cx="22" cy="22" rx="18.5" ry="7.4" transform="rotate(-28 22 22)" stroke="currentColor" stroke-width="0.7" opacity="0.5"/>
+          <path d="M22 5.5 C22.9 15.2 28.8 21.1 38.5 22 C28.8 22.9 22.9 28.8 22 38.5 C21.1 28.8 15.2 22.9 5.5 22 C15.2 21.1 21.1 15.2 22 5.5 Z" stroke="currentColor" stroke-width="0.85" stroke-linejoin="round"/>
+          <circle cx="22" cy="22" r="2" fill="currentColor" opacity="0.85"/>
+        </svg>
+      </span>
+      <span class="ending-brand-copy">
+        <span class="ending-brand-name">知因</span>
+        <span class="ending-brand-sub">星辰庭院 · THE STARLIT COURT</span>
+      </span>
+    </div>
+
+    <div class="ending-copy">
+      <p class="ending-eyebrow"><span></span>EXPLORATION 05 · COMPLETE</p>
+      <h1 id="endingTitle">你已重新认识<br><em>这段探索。</em></h1>
+      <p class="ending-sub">现在，回到你的庭院，看看它在这里留下了什么。</p>
+
+      <div class="ending-options">
+        <button class="ending-option ending-option--primary" id="observeTree" type="button">
+          <span class="ending-emblem" aria-hidden="true">
+            <svg viewBox="0 0 58 58" fill="none">
+              <path d="M14 48 V28 C14 18.6 20.5 11 29 11 C37.5 11 44 18.6 44 28 V48" stroke="currentColor" stroke-width="0.9"/>
+              <path d="M19 48 V29 C19 22.4 23.5 17 29 17 C34.5 17 39 22.4 39 29 V48" stroke="currentColor" stroke-width="0.55" opacity="0.55"/>
+              <path d="M29 8 L30.4 14.2 L36.5 15.5 L30.4 16.9 L29 23 L27.6 16.9 L21.5 15.5 L27.6 14.2 Z" fill="currentColor" opacity="0.9"/>
+              <path d="M29 26 C29.5 30 31 31.5 35 32 C31 32.5 29.5 34 29 38 C28.5 34 27 32.5 23 32 C27 31.5 28.5 30 29 26 Z" fill="currentColor" opacity="0.6"/>
+              <path d="M8 50 H50" stroke="currentColor" stroke-width="0.7" opacity="0.5"/>
+            </svg>
+          </span>
+          <span class="ending-option-copy">
+            <span class="ending-option-title">观察探索树</span>
+            <span class="ending-option-desc">看看每一次探索，如何在星辰之树上留下痕迹。</span>
+          </span>
+          <span class="ending-option-arrow" aria-hidden="true">
+            <svg viewBox="0 0 18 18" fill="none"><path d="M3 9 H14 M9.6 4.6 L14 9 L9.6 13.4" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+
+        <button class="ending-option ending-option--quiet" id="finishExploration" type="button">
+          <span class="ending-option-copy">
+            <span class="ending-option-title">结束探索，返回主页</span>
+            <span class="ending-option-desc">结束本次探索，回到知因首页。</span>
+          </span>
+          <span class="ending-option-arrow" aria-hidden="true">
+            <svg viewBox="0 0 18 18" fill="none"><path d="M3 9 H14 M9.6 4.6 L14 9 L9.6 13.4" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ending-arch" aria-hidden="true">
+      <svg viewBox="0 0 340 560" fill="none">
+        <path d="M34 532 V238 C34 116 94 46 170 46 C246 46 306 116 306 238 V532" stroke="currentColor" stroke-width="0.9" opacity="0.55"/>
+        <path d="M62 532 V242 C62 142 110 82 170 82 C230 82 278 142 278 242 V532" stroke="currentColor" stroke-width="0.6" opacity="0.32"/>
+        <path d="M170 130 L175 196 L239 214 L175 232 L170 300 L165 232 L101 214 L165 196 Z" stroke="currentColor" stroke-width="0.9" opacity="0.6"/>
+        <path d="M170 300 V446 M170 352 C140 336 120 340 104 356 M170 376 C202 358 224 362 240 378 M170 322 C150 308 138 308 126 316" stroke="currentColor" stroke-width="0.8" opacity="0.38"/>
+        <ellipse cx="104" cy="350" rx="26" ry="13" transform="rotate(-24 104 350)" stroke="currentColor" stroke-width="0.7" opacity="0.38"/>
+        <ellipse cx="240" cy="372" rx="28" ry="14" transform="rotate(20 240 372)" stroke="currentColor" stroke-width="0.7" opacity="0.38"/>
+        <circle cx="170" cy="486" r="3" fill="currentColor" opacity="0.7"/>
+      </svg>
+    </div>
+
+    <div class="ending-foot">
+      <span>05 / 05</span>
+      <i></i>
+      <span>阶段已完成</span>
+    </div>
+  </section>
+
+  <div class="entry-veil" id="entryVeil" aria-hidden="true"></div>
+
+  <aside class="growth-whisper" id="growthWhisper" role="status" aria-live="polite" aria-hidden="true">
+    <span class="growth-whisper-star" aria-hidden="true">✦</span>
+    <div class="growth-whisper-copy">
+      <p>你的探索粒子正在生长</p>
+      <span>一次完整的问题探索，正在成为这棵树的一部分。</span>
+    </div>
+    <span class="growth-whisper-particles" id="growthWhisperParticles" aria-hidden="true"></span>
+  </aside>
+
+  <section class="home-state" id="homeState" aria-hidden="true">
+    <div class="home-inner">
+      <span class="home-mark" aria-hidden="true">✦</span>
+      <p class="home-eyebrow">知因 · HOME</p>
+      <h1>本次探索已结束</h1>
+      <p class="home-sub">期待下一次好奇。</p>
+      <button class="home-link" id="reenterGarden" type="button">重新进入庭院 <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <div class="veil" id="veil" aria-hidden="true">
+    <div class="veil-inner">
+      <div class="veil-mark">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 4 L27.5 20.5 L44 24 L27.5 27.5 L24 44 L20.5 27.5 L4 24 L20.5 20.5 Z" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round"/>
+          <circle cx="24" cy="24" r="17" stroke="currentColor" stroke-width="0.5" opacity="0.4"/>
+        </svg>
+      </div>
+      <p class="veil-text">星辰之树正在醒来</p>
+    </div>
+  </div>
+
+  <section class="scene-fallback" id="sceneFallback" hidden role="alert">
+    <span class="scene-fallback-mark" aria-hidden="true">✦</span>
+    <p>MAGIC GARDEN / RESOURCE ERROR</p>
+    <h2>庭院暂时没有完整醒来</h2>
+    <p id="sceneFallbackText">
+      场景资源加载失败，请返回知因后重新进入。
+    </p>
+    <div>
+      <button type="button" onclick="window.top.location.reload()">
+        重新载入
+      </button>
+      <a href="/" target="_top">返回知因主页</a>
+    </div>
+  </section>
+
+  <header class="topbar">
+    <a class="brand" href="/" target="_top" aria-label="返回知因主页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none">
+          <ellipse cx="22" cy="22" rx="18.5" ry="7.4" transform="rotate(-28 22 22)" stroke="currentColor" stroke-width="0.7" opacity="0.5"/>
+          <path d="M22 5.5 C22.9 15.2 28.8 21.1 38.5 22 C28.8 22.9 22.9 28.8 22 38.5 C21.1 28.8 15.2 22.9 5.5 22 C15.2 21.1 21.1 15.2 22 5.5 Z" stroke="currentColor" stroke-width="0.85" stroke-linejoin="round"/>
+          <circle cx="22" cy="22" r="2" fill="currentColor" opacity="0.85"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <span class="brand-name">知因</span>
+        <span class="brand-sub">星辰庭院 · THE STARLIT COURT</span>
+      </span>
+    </a>
+
+    <div class="counter" aria-live="polite">
+      <span class="counter-label">已凝成星辰</span>
+      <span class="counter-value">
+        <b id="starCount">00</b>
+        <i class="counter-spark" aria-hidden="true">✦</i>
+      </span>
+      <a class="garden-exit" href="/" target="_top">
+        <span aria-hidden="true">←</span>
+        返回知因主页
+      </a>
+    </div>
+  </header>
+
+  <div class="side-note" aria-hidden="true">
+    <span class="side-line"></span>
+    <span>A GARDEN GROWN<br/>FROM WONDER</span>
+  </div>
+
+  <footer class="bottombar">
+    <div class="caption">
+      <span class="caption-dot" aria-hidden="true"></span>
+      <span class="caption-text">星辰之树 · 第 <b id="growthCount">00</b> 次生长</span>
+      <span class="caption-hint" id="hint">拖动旋转 · 滚轮缩放 · Shift + 拖动平移 · 点击星辰</span>
+    </div>
+
+    <div class="cta">
+      <a class="grow-btn" id="growBtn" href="/" target="_parent">
+        <span class="grow-icon" aria-hidden="true">
+          <svg viewBox="0 0 30 30" fill="none">
+            <circle cx="15" cy="15" r="12.4" stroke="currentColor" stroke-width="0.7" opacity="0.42"/>
+            <circle cx="15" cy="15" r="12.4" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 22" class="grow-ring"/>
+            <path d="M15 8.4 C15.6 13.4 16.6 14.4 21.6 15 C16.6 15.6 15.6 16.6 15 21.6 C14.4 16.6 13.4 15.6 8.4 15 C13.4 14.4 14.4 13.4 15 8.4 Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="grow-text">
+          <span class="grow-label" id="growLabel">见证新的生长</span>
+          <span class="grow-note" id="growNote">在枝头凝结一颗新的星辰</span>
+        </span>
+        <span class="grow-arrow" aria-hidden="true">
+          <svg viewBox="0 0 18 18" fill="none"><path d="M4 9 H13 M9.5 4.8 L13.7 9 L9.5 13.2" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+      <p class="grow-status" id="growStatus" role="status"></p>
+    </div>
+  </footer>
+
+  <aside class="star-panel" id="starPanel" aria-hidden="true">
+    <span class="panel-halo" aria-hidden="true"></span>
+    <button class="panel-close" id="panelClose" type="button" aria-label="关闭星辰信息">
+      <svg viewBox="0 0 16 16" fill="none"><path d="M4 4 L12 12 M12 4 L4 12" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+    </button>
+    <p class="panel-eyebrow"><span aria-hidden="true">✦</span> 已完成的探索</p>
+    <h2 class="panel-title" id="panelTitle">量子纠缠</h2>
+    <div class="panel-meta">
+      <span id="panelDate">2026.10.12</span>
+      <span class="panel-index" id="panelIndex">星辰 01</span>
+    </div>
+    <span class="panel-tip" aria-hidden="true"></span>
+  </aside>
+
+  <script src="./vendor/gsap/gsap.min.js"></script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

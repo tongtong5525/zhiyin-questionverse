@@ -1,0 +1,406 @@
+@media (min-width: 761px) {
+  .stage-title {
+    z-index: 23 !important;
+  }
+
+  .clue-panel {
+    top: calc(var(--topbar) + 20px) !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(220, 191, 144, 0.42) rgba(7, 11, 24, 0.4);
+  }
+
+  .clue-panel .cp-body {
+    flex: none;
+    overflow: visible;
+  }
+
+  .era-panel {
+    max-height: calc(100dvh - var(--topbar) - 120px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .voice-panel .vp-inner {
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(220, 191, 144, 0.42) rgba(7, 11, 24, 0.4);
+  }
+
+  .voice-panel .vp-head,
+  .voice-panel .vp-body,
+  .voice-panel .vp-foot {
+    flex: none;
+  }
+
+  .voice-panel .vp-body {
+    overflow: visible;
+  }
+
+  .voice-panel .vp-inner::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .voice-panel .vp-inner::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(220, 191, 144, 0.42);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .stage-title {
+    max-width: 290px !important;
+  }
+
+  .stage-title h1 {
+    font-size: clamp(24px, 2.8vw, 30px);
+  }
+
+  .stage-title > p {
+    max-width: 260px;
+  }
+
+  .trae-live-question {
+    max-width: 290px;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    text-overflow: ellipsis;
+  }
+
+  .stage {
+    left: clamp(330px, 40vw, 420px) !important;
+    right: 32vw !important;
+  }
+
+  .cat-spine {
+    top: 300px !important;
+    bottom: auto !important;
+  }
+
+  .pager {
+    bottom: 80px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  html {
+    overflow: hidden;
+  }
+
+  body {
+    overflow: hidden;
+  }
+
+  .topbar {
+    height: 62px;
+    padding: 0 14px;
+  }
+
+  .topbar::after {
+    left: 14px;
+    right: 14px;
+  }
+
+  .wordmark b {
+    font-size: 16px;
+    letter-spacing: 0.24em;
+  }
+
+  .wordmark span,
+  .brand-rule,
+  .crumb,
+  .steps {
+    display: none;
+  }
+
+  .seal {
+    width: 31px;
+    height: 31px;
+    font-size: 9px;
+  }
+
+  .ghost-btn {
+    min-width: 42px;
+    height: 40px;
+    padding: 0 11px;
+    font-size: 10px;
+  }
+
+  .topbar > .brand:last-child {
+    gap: 6px !important;
+  }
+
+  .stage-title {
+    top: 78px;
+    right: 18px;
+    left: 18px;
+    z-index: 23 !important;
+    max-width: none;
+  }
+
+  .stage-title h1 {
+    margin-top: 9px;
+    font-size: clamp(29px, 9vw, 38px);
+    line-height: 1.3;
+  }
+
+  .stage-title h1 br {
+    display: none;
+  }
+
+  .stage-title h1 em {
+    display: block;
+  }
+
+  .stage-title > p {
+    max-width: 100%;
+    margin-top: 9px;
+    font-size: 10px;
+    line-height: 1.72;
+  }
+
+  .stage-title .era-line,
+  .stage-title .legend {
+    margin-top: 8px;
+  }
+
+  .trae-live-question {
+    max-width: 100%;
+    margin-top: 8px;
+    overflow: hidden;
+    color: rgba(220, 191, 144, 0.62);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stage-foot,
+  .hint,
+  .states,
+  .vp-empty {
+    display: none !important;
+  }
+
+  .next-cta {
+    right: 74px;
+    bottom: 12px;
+    left: 12px;
+    width: calc(100vw - 100px);
+    transform: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .next-cta:has(.pill-prev) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .next-cta .pill-next {
+    width: auto;
+    min-width: 0;
+    height: 46px;
+    justify-content: center;
+    padding: 0 10px;
+    font-size: 11px;
+    letter-spacing: .1em;
+    white-space: nowrap;
+  }
+
+  .camera-ui {
+    right: 10px;
+    bottom: 86px;
+  }
+
+  .cam-btns {
+    gap: 1px;
+    padding: 4px;
+  }
+
+  .cam-btns button {
+    width: 30px;
+    height: 38px;
+  }
+
+  .trae-mobile-detail {
+    position: fixed;
+    z-index: 72;
+    top: 70px;
+    right: 14px;
+    border-color: rgba(220, 191, 144, 0.34);
+    background: rgba(8, 12, 24, 0.76);
+    color: var(--gold-hi);
+  }
+
+  .era-panel,
+  .voice-panel,
+  .label-card,
+  .clue-panel {
+    position: fixed;
+    z-index: 70;
+    top: auto !important;
+    right: 12px !important;
+    bottom: 70px !important;
+    left: 12px !important;
+    width: auto !important;
+    max-height: min(62vh, 560px);
+    margin: 0 !important;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(calc(100% + 88px)) !important;
+    transition:
+      transform 0.5s var(--ease-cine),
+      opacity 0.32s var(--ease-soft) !important;
+  }
+
+  .trae-panel-open .era-panel,
+  .trae-panel-open .voice-panel,
+  .trae-panel-open .label-card,
+  .trae-panel-open .clue-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none !important;
+  }
+
+  .era-panel,
+  .clue-panel {
+    overflow-y: auto;
+  }
+
+  .voice-panel {
+    display: block !important;
+    overflow-y: auto;
+  }
+
+  .voice-panel .vp-inner {
+    min-height: 0;
+  }
+
+  .voice-panel .vp-body {
+    max-height: 34vh;
+  }
+
+  .label-card {
+    display: block !important;
+    overflow-y: auto;
+  }
+
+  .watch {
+    bottom: 76px;
+    left: 14px;
+    width: 82px;
+  }
+
+  .obj-tip {
+    display: none;
+  }
+
+  .obj-card {
+    right: 12px;
+    bottom: 76px;
+    left: 12px;
+    width: auto;
+  }
+
+  .centerpiece {
+    top: 75% !important;
+    transform: translate(-50%, -50%) scale(0.68);
+    transform-origin: 50% 100%;
+  }
+
+  .voice-index {
+    display: none;
+  }
+
+  .stage {
+    top: 138px;
+    right: 6%;
+    bottom: 132px;
+    left: 6%;
+  }
+
+  .cat-spine {
+    bottom: 132px;
+    left: 14px;
+    width: 148px;
+  }
+
+  .cat-foot {
+    display: none;
+  }
+
+  .pager {
+    bottom: 88px;
+    left: 14px;
+  }
+
+  .qmark {
+    top: 57%;
+    transform: translate(-50%, -50%) scale(0.72);
+  }
+
+  .branch {
+    width: calc(50vw - 18px) !important;
+  }
+
+  .branch .clue {
+    padding: 8px 8px 8px 28px;
+  }
+
+  .branch .b-name {
+    letter-spacing: 0.1em;
+  }
+
+  .branch .clue > span:last-child {
+    font-size: 10px;
+    line-height: 1.55;
+  }
+
+  .nav-card {
+    width: calc(100vw - 24px);
+    max-height: calc(100dvh - 48px);
+    padding: 38px 18px 20px;
+    overflow-y: auto;
+  }
+
+  .nav-card h3 {
+    font-size: 24px;
+  }
+
+  .nav-list {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-item {
+    padding: 15px 8px 15px 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar [data-motion] {
+    display: none;
+  }
+
+  .stage-title h1 {
+    font-size: 30px;
+  }
+
+  .cat-spine {
+    width: 130px;
+  }
+
+  .cat {
+    min-height: 38px;
+  }
+
+  .cat-spine .lbl {
+    font-size: 8px;
+  }
+}

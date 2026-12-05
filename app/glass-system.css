@@ -1,0 +1,159 @@
+:root {
+  --glass-fill: rgba(255, 255, 255, 0.1);
+  --glass-fill-hover: rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-border-hover: rgba(238, 218, 181, 0.48);
+  --glass-radius: 26px;
+  --glass-shadow:
+    0 34px 96px -38px rgba(91, 83, 190, 0.58),
+    0 18px 52px -30px rgba(64, 133, 224, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --glass-shadow-hover:
+    0 42px 110px -38px rgba(105, 88, 207, 0.68),
+    0 24px 66px -30px rgba(70, 148, 245, 0.48),
+    0 0 0 1px rgba(238, 218, 181, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/*
+ * Only elements that already had their own outlined card surface are listed.
+ * Rows, sections and unbordered content containers keep their original layout.
+ */
+.exhibition-card,
+.discovery-search .question-search,
+.live-source-card,
+.live-time-machine-handoff,
+.live-search-error,
+.live-search-empty,
+.viewpoint-card,
+.constellation-shell,
+.topic-focus-panel,
+.me-panel,
+.me-continue-card,
+.me-garden-entry,
+.notification-empty,
+.timeline-card,
+.follow-card {
+  border-color: var(--glass-border);
+  border-radius: var(--glass-radius);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.09),
+      rgba(130, 151, 224, 0.035) 42%,
+      rgba(207, 180, 132, 0.045)
+    ),
+    var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(128%);
+  backdrop-filter: blur(20px) saturate(128%);
+  transition:
+    translate 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background 220ms ease;
+}
+
+.discovery-search .question-search:focus-within {
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.exhibition-card:hover,
+.live-source-card:hover,
+.live-time-machine-handoff:hover,
+.viewpoint-card:hover,
+.constellation-shell:hover,
+.topic-focus-panel:hover,
+.me-panel:hover,
+.me-continue-card:hover,
+.me-garden-entry:hover,
+.notification-empty:hover,
+.timeline-card:hover,
+.follow-card:hover {
+  border-color: var(--glass-border-hover);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.12),
+      rgba(130, 151, 224, 0.05) 42%,
+      rgba(225, 199, 143, 0.06)
+    ),
+    var(--glass-fill-hover);
+  box-shadow: var(--glass-shadow-hover);
+  translate: 0 -4px;
+}
+
+.live-search-page .live-source-card {
+  margin-bottom: 9px;
+}
+
+.live-search-page .live-source-card:nth-child(3n + 2) {
+  translate: 0 5px;
+}
+
+.live-search-page .live-source-card:nth-child(3n + 2):hover {
+  translate: 0 -4px;
+}
+
+.me-page .me-grid {
+  perspective: 1200px;
+}
+
+.me-page .me-panel:nth-child(2) {
+  translate: 0 10px;
+}
+
+.me-page .me-panel:nth-child(2):hover {
+  translate: 0 5px;
+}
+
+@supports not (
+  (backdrop-filter: blur(20px)) or
+    (-webkit-backdrop-filter: blur(20px))
+) {
+  .exhibition-card,
+  .discovery-search .question-search,
+  .live-source-card,
+  .live-time-machine-handoff,
+  .viewpoint-card,
+  .constellation-shell,
+  .topic-focus-panel,
+  .me-panel,
+  .me-continue-card,
+  .me-garden-entry,
+  .notification-empty,
+  .timeline-card,
+  .follow-card {
+    background-color: rgba(16, 23, 52, 0.9);
+  }
+}
+
+@media (max-width: 760px) {
+  .live-search-page .live-source-card {
+    translate: none;
+    margin-bottom: 8px;
+  }
+
+  .me-page .me-panel:nth-child(2),
+  .me-page .me-panel:nth-child(2):hover {
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exhibition-card,
+  .live-source-card,
+  .live-time-machine-handoff,
+  .viewpoint-card,
+  .constellation-shell,
+  .topic-focus-panel,
+  .me-panel,
+  .me-continue-card,
+  .me-garden-entry,
+  .notification-empty,
+  .timeline-card,
+  .follow-card {
+    translate: none;
+  }
+}

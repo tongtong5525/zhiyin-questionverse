@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-trae-scene="3">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>时光档案 · 时代回声 — 知因</title>
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/zhiyin-responsive.css">
+<link rel="stylesheet" href="/trea/shared/journey-nav.css">
+<style>
+  /* ================= 场景三 · 时光档案 ================= */
+  .world{z-index:1;}
+  .hall{position:absolute;inset:0;}
+  .shelf{
+    position:absolute;right:0;top:0;bottom:0;width:52%;
+    background:linear-gradient(90deg,transparent,rgba(9,13,26,.55) 30%,rgba(6,9,18,.8));
+    mask-image:linear-gradient(90deg,transparent,#000 40%);
+  }
+  .shelf svg{width:100%;height:100%;opacity:.5;}
+  .lightcone{
+    position:absolute;left:46%;top:-6%;width:560px;height:820px;margin-left:-280px;
+    background:linear-gradient(180deg,rgba(247,232,200,.10),rgba(247,232,200,.02) 48%,transparent 72%);
+    clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);
+    filter:blur(6px);pointer-events:none;
+  }
+  .stage-floor{
+    position:absolute;left:50%;bottom:6%;width:900px;height:190px;margin-left:-450px;
+    background:radial-gradient(ellipse at 50% 60%,rgba(232,178,108,.13),rgba(109,92,171,.06) 46%,transparent 72%);
+    pointer-events:none;
+  }
+
+  /* ---------- 标题 ---------- */
+  .stage-title{position:fixed;left:clamp(22px,3.4vw,58px);top:calc(var(--topbar) + 20px);z-index:20;max-width:360px;}
+  .stage-title h1{margin:14px 0 0;font-family:var(--serif);font-weight:200;font-size:clamp(23px,2.2vw,34px);
+    line-height:1.42;letter-spacing:.12em;color:var(--cream);text-shadow:0 8px 44px rgba(0,0,0,.7);}
+  .stage-title h1 em{font-style:normal;color:var(--gold-hi);}
+  .stage-title p{margin:12px 0 0;font-size:11px;line-height:2;letter-spacing:.14em;color:rgba(242,236,225,.5);max-width:280px;}
+
+  /* ---------- 左侧目录 ---------- */
+  .cat-spine{position:fixed;left:clamp(22px,3.4vw,58px);bottom:210px;z-index:22;width:200px;}
+  .cat-spine .lbl{font-size:8.5px;letter-spacing:.3em;color:rgba(242,236,225,.24);margin-bottom:14px;}
+  .cat{
+    display:flex;align-items:baseline;gap:12px;width:100%;padding:11px 0;text-align:left;
+    border-bottom:1px solid rgba(220,191,144,.10);transition:all .45s var(--ease-soft);position:relative;
+  }
+  .cat .no{font-family:var(--latin);font-size:11px;color:rgba(220,191,144,.4);letter-spacing:.1em;width:20px;}
+  .cat .nm{font-family:var(--serif);font-size:13px;letter-spacing:.24em;color:rgba(242,236,225,.5);transition:color .4s;}
+  .cat .ct{margin-left:auto;font-family:var(--latin);font-size:10px;letter-spacing:.1em;color:rgba(242,236,225,.22);}
+  .cat::before{content:"";position:absolute;left:-14px;top:50%;width:0;height:1px;background:var(--gold);
+    transition:width .5s var(--ease-soft);transform:translateY(-50%);}
+  .cat:hover .nm{color:var(--gold-hi);}
+  .cat.on .nm{color:var(--gold-hi);}
+  .cat.on .no{color:var(--gold);}
+  .cat.on::before{width:10px;}
+  .cat-foot{display:none;}
+
+  /* ---------- 展台区 ---------- */
+  .stage{position:fixed;left:clamp(230px,21vw,300px);right:clamp(330px,25vw,380px);top:calc(var(--topbar) + 34px);bottom:132px;z-index:16;}
+  .item{
+    position:absolute;cursor:pointer;transition:transform .8s var(--ease-cine),opacity .6s var(--ease-soft),filter .6s var(--ease-soft);
+    transform-origin:50% 60%;
+  }
+  .item.dim{opacity:.42;filter:saturate(.7);}
+  .item.sel{z-index:14;}
+  .item:hover{filter:brightness(1.06);}
+
+  /* 书 */
+  .book-wrap{left:52%;bottom:0;width:min(430px,58%);margin-left:-224px;transform-origin:50% 80%;}
+  .book-wrap.sel{transform:translateY(-10px) scale(1.03);}
+  .book-wrap svg{width:100%;display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.75));}
+  .book-cap{
+    position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);white-space:nowrap;
+    font-family:var(--serif);font-size:9.5px;letter-spacing:.24em;color:rgba(220,191,144,.55);
+  }
+
+  /* 报纸 */
+  .paper{
+    left:0;bottom:7%;width:min(248px,34%);transform:rotate(-6.5deg);z-index:11;
+    background:linear-gradient(165deg,#f0e8d6,#ddd2ba);
+    box-shadow:0 26px 60px rgba(0,0,0,.66),inset 0 0 0 1px rgba(255,255,255,.4);
+    padding:14px 14px 16px;color:#2b241c;
+  }
+  .paper.sel{transform:rotate(-2deg) scale(1.12);}
+  .paper .mast{display:flex;align-items:baseline;justify-content:space-between;}
+  .paper .mast b{font-family:var(--serif);font-size:22px;letter-spacing:.24em;color:#1e1a15;}
+  .paper .mast span{font-size:7.5px;letter-spacing:.18em;color:#6b5c46;}
+  .paper .rule{height:2px;background:#2b241c;margin:7px 0 4px;opacity:.75;}
+  .paper .sub{display:flex;justify-content:space-between;font-size:7px;letter-spacing:.14em;color:#6b5c46;
+    border-bottom:1px solid rgba(43,36,28,.3);padding-bottom:5px;}
+  .paper h3{margin:9px 0 7px;font-family:var(--serif);font-size:15px;line-height:1.5;letter-spacing:.06em;color:#211c16;}
+  .paper .cols{display:flex;gap:8px;}
+  .paper .cols div{flex:1;display:flex;flex-direction:column;gap:3.5px;}
+  .paper .cols i{display:block;height:1.5px;background:rgba(43,36,28,.42);}
+  .paper .cols i:nth-child(3n){width:72%;}
+  .paper .stamp{
+    position:absolute;right:12px;bottom:12px;width:34px;height:34px;border:1.4px solid rgba(150,42,38,.55);
+    border-radius:50%;display:grid;place-items:center;transform:rotate(-14deg);
+    font-family:var(--serif);font-size:8px;letter-spacing:.02em;color:rgba(150,42,38,.75);line-height:1.1;text-align:center;
+  }
+
+  /* 照片 */
+  .photos{right:1%;top:1%;width:min(268px,38%);height:250px;}
+  .ph{
+    position:absolute;background:#efe7d6;padding:7px 7px 22px;
+    box-shadow:0 22px 46px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.3);
+    transition:transform .7s var(--ease-cine),box-shadow .6s;
+  }
+  .ph svg{display:block;width:100%;}
+  .ph span{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:7.5px;letter-spacing:.14em;color:#6b5c46;}
+  .ph1{left:4%;top:2%;width:62%;transform:rotate(-7deg);z-index:2;}
+  .ph2{right:0;top:16%;width:58%;transform:rotate(5deg);z-index:3;}
+  .ph3{left:12%;top:53%;width:54%;transform:rotate(-2deg);z-index:4;}
+  .photos.sel .ph1{transform:rotate(-11deg) translate(-6px,-6px) scale(1.1);}
+  .photos.sel .ph2{transform:rotate(9deg) translate(8px,-8px) scale(1.1);}
+  .photos.sel .ph3{transform:rotate(-4deg) translateY(8px) scale(1.12);}
+
+  /* 文献夹 */
+  .folder{
+    right:3%;top:54%;width:min(206px,31%);transform:rotate(4deg);z-index:12;
+    background:linear-gradient(155deg,#c9b28a,#a48d68);
+    padding:16px 16px 18px;box-shadow:0 24px 54px rgba(0,0,0,.66),inset 0 0 0 1px rgba(255,255,255,.28);
+    clip-path:polygon(0 9%,42% 9%,47% 0,100% 0,100% 100%,0 100%);
+  }
+  .folder.sel{transform:rotate(1deg) scale(1.07);}
+  .folder .t{font-family:var(--serif);font-size:13px;letter-spacing:.16em;color:#2d2418;line-height:1.6;
+    border-bottom:1px solid rgba(45,36,24,.35);padding-bottom:6px;}
+  .folder .lines{display:flex;flex-direction:column;gap:4px;margin-top:9px;}
+  .folder .lines i{height:1.5px;background:rgba(45,36,24,.4);}
+  .folder .lines i:nth-child(2n){width:84%;}
+  .folder .seal{
+    position:absolute;right:14px;bottom:14px;width:42px;height:42px;border-radius:3px;
+    border:1.6px solid rgba(150,38,34,.6);display:grid;place-items:center;transform:rotate(-8deg);
+    font-family:var(--serif);font-size:11px;letter-spacing:0;color:rgba(150,38,34,.8);
+  }
+
+  /* 影像卡 */
+  .film{
+    left:2%;top:27%;width:min(196px,29%);transform:rotate(-3deg);z-index:12;
+    background:linear-gradient(160deg,#151b2e,#0b0f1c);border:1px solid rgba(220,191,144,.34);
+    box-shadow:0 22px 50px rgba(0,0,0,.65);padding:9px;
+  }
+  .film.sel{transform:rotate(0deg) scale(1.07);}
+  .film .strip{background:#060a14;border:1px solid rgba(220,191,144,.2);padding:6px 4px;position:relative;}
+  .film .perf{display:flex;justify-content:space-between;margin-bottom:5px;}
+  .film .perf i{width:5px;height:4px;background:rgba(220,191,144,.34);}
+  .film .frame{height:74px;background:radial-gradient(circle at 50% 40%,rgba(109,92,171,.38),rgba(6,10,20,.9));display:grid;place-items:center;}
+  .film .frame svg{width:26px;height:26px;stroke:rgba(247,232,200,.62);fill:none;stroke-width:1.2;}
+  .film .perf.b{margin:5px 0 0;}
+  .film .cap{margin-top:8px;font-size:8.5px;letter-spacing:.13em;color:rgba(242,236,225,.5);line-height:1.75;}
+
+  /* ---------- 右侧展签 ---------- */
+  .label-card{
+    position:fixed;right:clamp(20px,2.8vw,46px);top:calc(var(--topbar) + 24px);bottom:150px;
+    width:clamp(290px,23vw,340px);z-index:26;display:flex;flex-direction:column;
+    padding:20px 18px 20px 22px;overflow-y:auto;overscroll-behavior:contain;
+    border:1px solid rgba(220,191,144,.16);border-radius:2px;
+    background:linear-gradient(160deg,rgba(13,19,38,.78),rgba(8,12,25,.66));
+    box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(247,232,200,.06);
+    backdrop-filter:blur(18px) saturate(120%);
+    -webkit-backdrop-filter:blur(18px) saturate(120%);
+    scrollbar-width:thin;scrollbar-color:rgba(220,191,144,.3) transparent;
+  }
+  .label-card::-webkit-scrollbar{width:6px;}
+  .label-card::-webkit-scrollbar-thumb{background:rgba(220,191,144,.3);border-radius:999px;}
+  .label-card .kicker{font-size:9px;letter-spacing:.3em;color:rgba(220,191,144,.7);}
+  .label-card h2{margin:12px 0 0;font-family:var(--serif);font-weight:300;font-size:clamp(18px,1.6vw,23px);
+    line-height:1.6;letter-spacing:.08em;color:var(--cream);}
+  .label-card .sub{margin:8px 0 0;font-size:10px;letter-spacing:.16em;color:rgba(242,236,225,.42);}
+  .label-card .meta{display:flex;flex-direction:column;margin-top:22px;}
+  .label-card .meta div{display:flex;gap:14px;padding:9px 0;border-top:1px solid rgba(220,191,144,.10);}
+  .label-card .meta div span:first-child{width:44px;flex:none;font-size:8.5px;letter-spacing:.16em;color:rgba(220,191,144,.5);padding-top:2px;}
+  .label-card .meta div span:last-child{font-size:10.5px;line-height:1.8;letter-spacing:.08em;color:rgba(242,236,225,.66);}
+  .label-card .abs{margin-top:20px;font-size:10.5px;line-height:2.05;letter-spacing:.09em;color:rgba(242,236,225,.5);text-align:justify;}
+  .label-card .kw{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+  .label-card .kw span{font-size:8.5px;letter-spacing:.12em;color:rgba(220,191,144,.62);
+    border:1px solid rgba(220,191,144,.2);padding:3px 8px;border-radius:1px;}
+  .label-actions{margin-top:18px;padding-top:18px;}
+  .zoom-row{display:flex;align-items:center;gap:0;border:1px solid rgba(220,191,144,.18);border-radius:999px;
+    height:34px;padding:0 6px;width:fit-content;background:rgba(10,16,32,.4);}
+  .zoom-row button{width:30px;height:26px;display:grid;place-items:center;color:rgba(242,236,225,.55);transition:color .4s;}
+  .zoom-row button:hover{color:var(--gold-hi);}
+  .zoom-row svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.3;}
+  .zoom-row .fit{width:auto;padding:0 10px;font-size:9px;letter-spacing:.16em;color:rgba(242,236,225,.5);
+    border-left:1px solid rgba(220,191,144,.16);margin-left:4px;}
+  .fav-row{display:flex;gap:10px;margin-top:12px;}
+  .fav{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px;border-radius:999px;
+    border:1px solid rgba(220,191,144,.22);font-size:9.5px;letter-spacing:.16em;color:rgba(242,236,225,.55);transition:all .4s var(--ease-soft);}
+  .fav svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.3;}
+  .fav:hover,.fav.on{color:var(--gold-hi);border-color:rgba(220,191,144,.5);background:rgba(220,191,144,.08);}
+  .fav.on svg{fill:rgba(247,232,200,.7);}
+  .origin{height:32px;padding:0 14px;border-radius:999px;border:1px solid rgba(220,191,144,.22);
+    font-size:9.5px;letter-spacing:.16em;color:var(--gold);display:inline-flex;align-items:center;gap:6px;}
+  .origin:hover{background:rgba(220,191,144,.08);}
+  .origin[hidden]{display:none;}
+
+  /* 翻页 */
+  .pager{position:fixed;left:clamp(22px,3.4vw,58px);bottom:140px;z-index:24;display:flex;align-items:center;gap:14px;}
+  .pager button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(220,191,144,.2);
+    display:grid;place-items:center;color:rgba(242,236,225,.55);transition:all .4s;}
+  .pager button:hover{color:var(--gold-hi);border-color:rgba(220,191,144,.5);}
+  .pager svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.4;}
+  .pager .no{font-family:var(--latin);font-size:12px;letter-spacing:.18em;color:rgba(242,236,225,.4);}
+  .pager .no b{color:var(--gold-hi);font-weight:400;}
+
+  .next-cta{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:30;}
+  .stage-foot{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:20;
+    font-size:8.5px;letter-spacing:.28em;color:rgba(242,236,225,.2);white-space:nowrap;}
+
+  @media (max-height:760px){
+    .stage-title{max-width:330px;}
+    .stage-title h1{font-size:clamp(21px,2vw,30px);}
+    .cat-spine{bottom:74px;}
+    .cat-spine .lbl{margin-bottom:8px;}
+    .cat{padding:8px 0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="space">
+  <canvas id="stars"></canvas>
+  <div class="nebula-veil"></div>
+</div>
+
+<div class="world" id="world">
+  <!-- 远景：档案书架 -->
+  <div class="layer" style="--k:.26;--kz:.36">
+    <div class="shelf">
+      <svg viewBox="0 0 800 900" preserveAspectRatio="xMaxYMid slice">
+        <defs>
+          <linearGradient id="shelfG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#0a0e1c" stop-opacity="0"/>
+            <stop offset="1" stop-color="#0d1224"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke-width="1">
+          <g stroke="rgba(220,191,144,.13)">
+            <path d="M60 120 H800 M60 300 H800 M60 480 H800 M60 660 H800 M60 840 H800"/>
+          </g>
+          <g stroke="rgba(180,190,225,.10)">
+            <path d="M120 120 V300 M240 120 V300 M360 120 V300 M480 120 V300 M600 120 V300 M720 120 V300"/>
+            <path d="M120 300 V480 M240 300 V480 M360 300 V480 M480 300 V480 M600 300 V480 M720 300 V480"/>
+            <path d="M120 480 V660 M240 480 V660 M360 480 V660 M480 480 V660 M600 480 V660 M720 480 V660"/>
+            <path d="M120 660 V840 M240 660 V840 M360 660 V840 M480 660 V840 M600 660 V840 M720 660 V840"/>
+          </g>
+        </g>
+        <g fill="rgba(220,191,144,.055)">
+          <rect x="128" y="150" width="8" height="140"/><rect x="140" y="168" width="7" height="122"/>
+          <rect x="152" y="140" width="9" height="150"/><rect x="166" y="160" width="6" height="130"/>
+          <rect x="252" y="330" width="8" height="140"/><rect x="264" y="350" width="9" height="120"/>
+          <rect x="374" y="508" width="8" height="142"/><rect x="386" y="528" width="7" height="122"/>
+          <rect x="494" y="150" width="9" height="140"/><rect x="508" y="172" width="7" height="118"/>
+          <rect x="616" y="690" width="8" height="140"/><rect x="628" y="706" width="9" height="124"/>
+        </g>
+        <!-- 玻璃展柜 -->
+        <g stroke="rgba(180,196,235,.16)" fill="rgba(150,170,220,.025)">
+          <rect x="300" y="700" width="180" height="130"/>
+          <rect x="520" y="740" width="150" height="100"/>
+          <path d="M300 760 h180 M520 790 h150"/>
+        </g>
+      </svg>
+    </div>
+    <div class="lightcone"></div>
+  </div>
+
+  <!-- 中景：展台物件 -->
+  <div class="layer" style="--k:.62;--kz:.8">
+    <div class="stage-floor"></div>
+  </div>
+
+  <!-- 近景：资料 -->
+  <div class="layer" style="--k:.95;--kz:1.02">
+    <div class="stage" id="stage">
+
+      <!-- 古籍展台 -->
+      <div class="item book-wrap sel" data-key="book" id="iBook">
+        <svg viewBox="0 0 520 340">
+          <defs>
+            <linearGradient id="paperL" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#efe6d2"/>
+              <stop offset="1" stop-color="#ded2b8"/>
+            </linearGradient>
+            <linearGradient id="paperR" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0" stop-color="#f2e9d6"/>
+              <stop offset="1" stop-color="#e2d6bc"/>
+            </linearGradient>
+            <linearGradient id="cover" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2c2119"/>
+              <stop offset="1" stop-color="#140f0d"/>
+            </linearGradient>
+            <radialGradient id="pageGlow" cx="50%" cy="30%" r="70%">
+              <stop offset="0" stop-color="#fff8e6" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#fff8e6" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- 桌面阴影 -->
+          <ellipse cx="260" cy="316" rx="230" ry="22" fill="rgba(3,5,11,.72)"/>
+          <!-- 书脊 -->
+          <path d="M252 60 L268 60 L268 300 L252 300 Z" fill="#1b1310"/>
+          <!-- 左页 -->
+          <path d="M252 62 Q170 46 60 66 L54 292 Q160 272 252 296 Z" fill="url(#paperL)"/>
+          <!-- 右页 -->
+          <path d="M268 62 Q350 46 460 66 L466 292 Q360 272 268 296 Z" fill="url(#paperR)"/>
+          <path d="M252 62 Q170 46 60 66 L54 292 Q160 272 252 296 Z" fill="url(#pageGlow)"/>
+          <path d="M268 62 Q350 46 460 66 L466 292 Q360 272 268 296 Z" fill="url(#pageGlow)"/>
+          <!-- 左页文字栏 -->
+          <g fill="rgba(58,46,34,.5)">
+            <rect x="86" y="92" width="132" height="1.6"/>
+            <rect x="82" y="106" width="142" height="1.2"/>
+            <rect x="84" y="118" width="136" height="1.2"/>
+            <rect x="82" y="130" width="140" height="1.2"/>
+            <rect x="86" y="142" width="126" height="1.2"/>
+            <rect x="82" y="154" width="142" height="1.2"/>
+            <rect x="84" y="166" width="134" height="1.2"/>
+            <rect x="82" y="178" width="138" height="1.2"/>
+            <rect x="88" y="190" width="120" height="1.2"/>
+            <rect x="82" y="202" width="140" height="1.2"/>
+            <rect x="86" y="214" width="128" height="1.2"/>
+            <rect x="84" y="226" width="136" height="1.2"/>
+            <rect x="88" y="238" width="112" height="1.2"/>
+          </g>
+          <!-- 右页文字栏 -->
+          <g fill="rgba(58,46,34,.5)">
+            <rect x="290" y="92" width="150" height="1.2"/>
+            <rect x="290" y="104" width="144" height="1.2"/>
+            <rect x="290" y="116" width="150" height="1.2"/>
+            <rect x="290" y="128" width="138" height="1.2"/>
+            <rect x="290" y="140" width="148" height="1.2"/>
+            <rect x="296" y="152" width="96" height="1.2"/>
+          </g>
+          <!-- 右页标题与印章 -->
+          <g font-family="serif">
+            <text id="bookTitle" x="292" y="180" font-size="15" fill="#33291d" letter-spacing="2">资料档案</text>
+            <text id="bookSub" x="292" y="200" font-size="8" fill="#6b5a44" letter-spacing="1.5">来源核验</text>
+          </g>
+          <g transform="translate(400,238) rotate(-8)">
+            <rect x="-24" y="-24" width="48" height="48" rx="2" fill="none" stroke="rgba(146,40,32,.55)" stroke-width="1.6"/>
+            <text x="0" y="5" font-family="serif" font-size="13" fill="rgba(146,40,32,.75)" text-anchor="middle">档</text>
+          </g>
+          <!-- 书口 -->
+          <path d="M252 62 Q170 46 60 66 L54 292 Q160 272 252 296 Z M268 62 Q350 46 460 66 L466 292 Q360 272 268 296 Z"
+                fill="none" stroke="rgba(90,72,48,.35)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <!-- 报纸 -->
+      <div class="item paper" data-key="paper" id="iPaper">
+        <div class="mast"><b id="paperMast">知乎</b><span id="paperEdition">公开记录</span></div>
+        <div class="rule"></div>
+        <div class="sub"><span id="paperDate">发布日期</span><span id="paperAuthor">来源作者</span></div>
+        <h3 id="paperTitle">问答记录</h3>
+        <div class="cols">
+          <div><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <span class="stamp">来源<br>核验</span>
+      </div>
+
+      <!-- 照片 -->
+      <div class="item photos" data-key="photo" id="iPhoto">
+        <div class="ph ph1">
+          <svg viewBox="0 0 200 150">
+            <defs>
+              <linearGradient id="sep1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#cbb894"/><stop offset="1" stop-color="#7d6a4e"/>
+              </linearGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#sep1)"/>
+            <path d="M0 96 L40 74 L80 88 L120 66 L160 84 L200 72 L200 150 L0 150 Z" fill="#5d4d38" opacity=".55"/>
+            <path d="M120 0 L200 0 L200 96 L150 88 L128 56 Z" fill="#8a7454" opacity=".7"/>
+            <g fill="#3a2f22" opacity=".8">
+              <path d="M40 150 L48 96 L152 96 L160 150 Z"/>
+              <path d="M92 96 h16 v20 h-16 z" opacity=".9"/>
+            </g>
+            <circle cx="52" cy="40" r="10" fill="#e6d8bd" opacity=".55"/>
+          </svg>
+          <span id="photoLabel1">未收录</span>
+        </div>
+        <div class="ph ph2">
+          <svg viewBox="0 0 200 150">
+            <rect width="200" height="150" fill="#b8a780"/>
+            <path d="M0 120 L200 118 L200 150 L0 150 Z" fill="#5f5038"/>
+            <g fill="#40331f" opacity=".85">
+              <path d="M30 120 q-2 -18 8 -24 q6 -8 14 -6 q4 4 2 10 l10 0 q3 -6 9 -4 q4 3 3 8 q6 2 5 9 l0 7 l-6 0 l0 -5 q-4 -3 -8 0 l0 5 l-5 0 l0 -5 q-6 -3 -10 0 l0 5 l-5 0 l0 -5 q-5 -3 -9 0 l0 5 l-4 0 Z"/>
+              <g transform="translate(70,4) scale(.92)"><path d="M30 120 q-2 -18 8 -24 q6 -8 14 -6 q4 4 2 10 l10 0 q3 -6 9 -4 q4 3 3 8 q6 2 5 9 l0 7 l-6 0 l0 -5 q-4 -3 -8 0 l0 5 l-5 0 l0 -5 q-6 -3 -10 0 l0 5 l-5 0 l0 -5 q-5 -3 -9 0 l0 5 l-4 0 Z"/></g>
+            </g>
+          </svg>
+          <span id="photoLabel2"></span>
+        </div>
+        <div class="ph ph3">
+          <svg viewBox="0 0 200 150">
+            <rect width="200" height="150" fill="#a89673"/>
+            <rect x="26" y="24" width="148" height="102" fill="#3f3527" opacity=".55"/>
+            <rect x="38" y="36" width="124" height="78" fill="#201a12" opacity=".85"/>
+            <g fill="#e2cf9f" opacity=".5">
+              <rect x="52" y="52" width="30" height="40"/><rect x="94" y="58" width="26" height="34"/>
+            </g>
+            <path d="M0 132 L200 128 L200 150 L0 150 Z" fill="#5a4a33"/>
+          </svg>
+          <span id="photoLabel3"></span>
+        </div>
+      </div>
+
+      <!-- 文献夹 -->
+      <div class="item folder" data-key="doc" id="iDoc">
+        <div class="t" id="docTitle">专业发言</div>
+        <div class="lines"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="seal">资料</span>
+      </div>
+
+      <!-- 影像卡 -->
+      <div class="item film" data-key="film" id="iFilm">
+        <div class="strip">
+          <div class="perf"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="frame"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></div>
+          <div class="perf b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="cap" id="filmCap">历史影像<br>未收录可核验原件</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 顶栏 -->
+<header class="topbar">
+  <div class="brand">
+    <div class="seal">知<br>因</div>
+    <div class="wordmark"><b>知因</b><span>ZHIYIN</span></div>
+    <div class="brand-rule"></div>
+    <div class="crumb">时代回声<i>›</i>时光档案</div>
+  </div>
+  <div class="steps">
+    <div class="step done"><span class="dot"></span><em>01</em><b>时空现场</b></div>
+    <span class="step-line"></span>
+    <div class="step done"><span class="dot"></span><em>02</em><b>众声回响</b></div>
+    <span class="step-line"></span>
+    <div class="step on"><span class="dot"></span><em>03</em><b>时光档案</b></div>
+    <span class="step-line"></span>
+    <div class="step"><span class="dot"></span><em>04</em><b>历史留白</b></div>
+  </div>
+  <div class="brand" style="gap:10px">
+    <button class="ghost-btn" data-motion><b>减弱动效</b></button>
+    <button class="ghost-btn" data-open-nav>
+      <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>返回时代回声
+    </button>
+  </div>
+</header>
+
+<div class="stage-title">
+  <div class="eyebrow" data-reveal="0">Scene 03 · 时光档案</div>
+  <h1 data-reveal=".08">有什么资料，<br><em>可以证明这段历史？</em></h1>
+  <p data-reveal=".16">报纸、照片、文献与影像。每一份都保留原始出处与编号。</p>
+</div>
+
+<!-- 左侧目录 -->
+<nav class="cat-spine">
+  <div class="lbl">档案类型 / ARCHIVE</div>
+  <button class="cat on" data-cat="paper"><span class="no">01</span><span class="nm">历史报纸</span><span class="ct">14</span></button>
+  <button class="cat" data-cat="photo"><span class="no">02</span><span class="nm">历史照片</span><span class="ct">26</span></button>
+  <button class="cat" data-cat="doc"><span class="no">03</span><span class="nm">文献档案</span><span class="ct">09</span></button>
+  <button class="cat" data-cat="film"><span class="no">04</span><span class="nm">历史影像</span><span class="ct">02</span></button>
+</nav>
+
+<!-- 翻页 -->
+<div class="pager">
+  <button id="pPrev" title="上一件"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="no"><b id="pNow">01</b> / <span id="pAll">04</span></span>
+  <button id="pNext" title="下一件"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<!-- 右侧展签 -->
+<aside class="label-card panel">
+  <div class="kicker" id="lKicker">来源 · 待同步</div>
+  <h2 id="lTitle">正在读取当前问题资料</h2>
+  <div class="sub" id="lSub">不加载其他话题的固定样本</div>
+  <div class="meta">
+    <div><span>来源发布时间</span><span id="lYear">待同步</span></div>
+    <div><span>资料形态</span><span id="lFrom">待同步</span></div>
+    <div><span>编号</span><span id="lNo">未收录</span></div>
+  </div>
+  <p class="abs" id="lAbs">档案展柜只展示当前问题的真实来源。没有可靠原件时保持空缺。</p>
+  <div class="kw" id="lKw"><span>来源待同步</span></div>
+  <div class="label-actions">
+    <div class="zoom-row">
+      <button id="zOut" title="缩小"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8 11h6"/></svg></button>
+      <button id="zIn" title="放大"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8 11h6M11 8v6"/></svg></button>
+      <button class="fit" id="zFit">适应画面</button>
+    </div>
+    <div class="fav-row">
+      <span class="fav" id="lFav"><svg viewBox="0 0 24 24"><path d="M12 4l2.4 5.2 5.6.7-4.1 3.9 1 5.6-4.9-2.7-4.9 2.7 1-5.6L4 9.9l5.6-.7z"/></svg>收藏资料</span>
+      <a class="origin" id="lLink" href="#" target="_blank" rel="noreferrer" hidden>查看原件 ↗</a>
+    </div>
+  </div>
+</aside>
+
+<div class="stage-foot">点击资料进入展览模式 · 滚轮缩放 · 拖动平移</div>
+<div class="next-cta">
+  <a class="pill-next" href="scene-4-blank-v2.html">下一场景 · 历史留白
+    <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
+  </a>
+</div>
+
+<div class="camera-ui">
+  <div class="states">
+    <span data-state="wide" class="on">全景</span>
+    <span data-state="push">推进</span>
+    <span data-state="detail">细节</span>
+    <span data-state="back">回位</span>
+  </div>
+  <div class="cam-btns" data-nocam>
+    <button id="zoomIn" title="推进"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8 11h6M11 8v6"/></svg></button>
+    <button id="zoomOut" title="拉远"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8 11h6"/></svg></button>
+    <span class="divider"></span>
+    <button id="resetCam" title="重置视角"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2.4 6.6"/><path d="M4 4v6h6"/></svg></button>
+  </div>
+  <div class="hint">CAMERA · 2.5D DOLLY</div>
+</div>
+
+<!-- 导航弹层 -->
+<div class="nav-scrim">
+  <div class="nav-card">
+    <button class="nav-close" data-close-nav aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h3>时代回声</h3>
+    <p class="sub">一个问题，不止一个答案 · 四个场景 · 同一条时间线</p>
+    <div class="nav-list">
+      <a class="nav-item" href="scene-1-time-v2.html"><span class="num">01</span><span><b>时空现场</b><i>回到问题发生的历史时期，看当时究竟发生了什么。</i></span></a>
+      <a class="nav-item" href="scene-2-voices-v2.html"><span class="num">02</span><span><b>众声回响</b><i>同一时期，不同人群与媒体如何看待同一件事。</i></span></a>
+      <a class="nav-item here" href="scene-3-archive-v2.html"><span class="num">03</span><span><b>时光档案</b><i>报纸、照片、文献与影像，构成可查证的证据链。</i></span></a>
+      <a class="nav-item" href="scene-4-blank-v2.html"><span class="num">04</span><span><b>历史留白</b><i>资料不全之处，是最值得继续追问的方向。</i></span></a>
+    </div>
+  </div>
+</div>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<script src="/trea/shared/journey-identity.js"></script>
+<script src="/trea/shared/epoch-safe.js"></script>
+<script src="assets/zhiyin-bridge.js"></script>
+<script src="assets/core.js"></script>
+<script src="/trea/shared/journey-nav.js" data-journey-stage="3"></script>
+<script>
+(function () {
+  ZY.boot({ stars: { density: 0.00015 } });
+
+  var world = document.getElementById('world');
+  var cam = new ZY.Camera(world, { min: 1, max: 2.2 });
+
+
+  var runtime = window.ZYTraeData && window.ZYTraeData.scene3;
+  var ITEMS =
+    runtime && Array.isArray(runtime.items) && runtime.items.length
+      ? runtime.items
+      : [];
+  ITEMS = ITEMS.filter(function (item) {
+    return item && typeof item === 'object';
+  });
+  var catSpine = document.querySelector('.cat-spine');
+  if (catSpine && ITEMS.length) {
+    catSpine.innerHTML = '<div class="lbl">档案类型 / ARCHIVE</div>';
+    ITEMS.forEach(function (item, index) {
+      var button = document.createElement('button');
+      button.className = 'cat' + (index === 0 ? ' on' : '');
+      button.dataset.index = String(index);
+
+      var no = document.createElement('span');
+      no.className = 'no';
+      no.textContent = ('0' + (index + 1)).slice(-2);
+
+      var name = document.createElement('span');
+      name.className = 'nm';
+      name.textContent = ZYSafe.text(item.kicker, '公开资料');
+
+      var count = document.createElement('span');
+      count.className = 'ct';
+      count.textContent = item.url ? '01' : '00';
+
+      button.append(no, name, count);
+      catSpine.appendChild(button);
+    });
+  }
+  if (runtime) {
+    var stageLead = document.querySelector('.stage-title > p');
+    if (stageLead && runtime.lead) stageLead.textContent = runtime.lead;
+
+    function itemByKey(key) {
+      return ITEMS.find(function (item) { return item.key === key; });
+    }
+    function shortTitle(value, limit) {
+      var text = ZYSafe.text(value).replace(/\s+/g, ' ').trim();
+      return text.length > limit ? text.slice(0, limit) + '…' : text;
+    }
+    var book = itemByKey('book');
+    var paper = itemByKey('paper');
+    var photo = itemByKey('photo');
+    var doc = itemByKey('doc');
+    var film = itemByKey('film');
+    var bookTitle = document.getElementById('bookTitle');
+    var bookSub = document.getElementById('bookSub');
+    var paperMast = document.getElementById('paperMast');
+    var paperEdition = document.getElementById('paperEdition');
+    var paperDate = document.getElementById('paperDate');
+    var paperAuthor = document.getElementById('paperAuthor');
+    var paperTitle = document.getElementById('paperTitle');
+    var photoLabel1 = document.getElementById('photoLabel1');
+    var photoLabel2 = document.getElementById('photoLabel2');
+    var photoLabel3 = document.getElementById('photoLabel3');
+    var docTitle = document.getElementById('docTitle');
+    var filmCap = document.getElementById('filmCap');
+
+    if (bookTitle && book) bookTitle.textContent = shortTitle(book.title, 12);
+    if (bookSub && book) bookSub.textContent = shortTitle(book.kicker, 16);
+    if (paperMast) paperMast.textContent = '知乎';
+    if (paperEdition && paper) paperEdition.textContent = shortTitle(paper.kicker, 8);
+    if (paperDate && paper) paperDate.textContent = paper.year;
+    if (paperAuthor && paper) paperAuthor.textContent = shortTitle(paper.sub, 12);
+    if (paperTitle && paper) paperTitle.textContent = shortTitle(paper.title, 22);
+    if (photoLabel1 && photo) photoLabel1.textContent = shortTitle(photo.title, 18);
+    if (photoLabel2) photoLabel2.textContent = '';
+    if (photoLabel3) photoLabel3.textContent = '';
+    if (docTitle && doc) docTitle.textContent = shortTitle(doc.title, 18);
+    if (filmCap && film) filmCap.textContent = shortTitle(film.title, 22);
+  }
+
+  var cur = 0;
+  var stage = document.getElementById('stage');
+  var els = {};
+  ITEMS.forEach(function (it) { els[it.key] = document.getElementById(it.el); });
+
+  var lKicker=document.getElementById('lKicker'), lTitle=document.getElementById('lTitle'),
+      lSub=document.getElementById('lSub'), lYear=document.getElementById('lYear'),
+      lFrom=document.getElementById('lFrom'), lNo=document.getElementById('lNo'),
+      lAbs=document.getElementById('lAbs'), lKw=document.getElementById('lKw'),
+      lLink=document.getElementById('lLink');
+
+  if (!ITEMS.length) {
+    lKicker.textContent = '资料来源不足';
+    lTitle.textContent = '当前问题暂无档案载荷';
+    lSub.textContent = '页面不会回退到其他话题的固定资料';
+    lYear.textContent = '待同步';
+    lFrom.textContent = '未使用示例原件';
+    lNo.textContent = '未收录';
+    lAbs.textContent =
+      '本次没有得到可展示的当前问题来源。没有真实原件时，档案展柜保持空缺。';
+    lKw.innerHTML = '<span>来源载荷缺失</span>';
+    lLink.removeAttribute('href');
+    lLink.hidden = true;
+    document.getElementById('pAll').textContent = '00';
+    return;
+  }
+
+  function render(i, focus) {
+    cur = i;
+    var d = ITEMS[i];
+    if (!d) return;
+    Object.keys(els).forEach(function (k) {
+      els[k].classList.toggle('sel', k === d.key);
+      els[k].classList.toggle('dim', k !== d.key);
+    });
+    document.querySelectorAll('.cat').forEach(function (c, index) {
+      c.classList.toggle('on', index === cur);
+    });
+    lKicker.textContent = ZYSafe.text(d.kicker, '公开来源');
+    lTitle.textContent = ZYSafe.text(d.title, '来源标题待核验');
+    lSub.textContent = ZYSafe.text(d.sub, '来源说明待核验');
+    lYear.textContent = ZYSafe.text(d.year, '时间未知');
+    lFrom.textContent = ZYSafe.text(d.from, '来源形态待核验');
+    lNo.textContent = ZYSafe.text(d.no, '未收录');
+    lAbs.textContent = ZYSafe.text(
+      d.abs,
+      '当前来源未提供可展示摘要。',
+    );
+    var keywords = ZYSafe.list(d.kw);
+    lKw.innerHTML = keywords.length
+      ? keywords.map(function (k) { return '<span>' + ZYSafe.html(k) + '</span>'; }).join('')
+      : '<span>来源信息</span>';
+    if (ZYSafe.text(d.url, '')) {
+      lLink.href = ZYSafe.text(d.url);
+      lLink.hidden = false;
+    } else {
+      lLink.removeAttribute('href');
+      lLink.hidden = true;
+    }
+    document.getElementById('pNow').textContent = ('0' + (i + 1)).slice(-2);
+    document.getElementById('pAll').textContent = ('0' + ITEMS.length).slice(-2);
+    lTitle.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 620, easing: 'cubic-bezier(.22,.61,.24,1)' });
+    if (focus) {
+      ZY.setState('push');
+      cam.focus(els[d.key], d.key === 'book' ? 1.12 : 1.22, { x: 40, y: 10 });
+      setTimeout(function () { ZY.setState('detail'); }, 900);
+    }
+  }
+
+  Object.keys(els).forEach(function (k) {
+    els[k].addEventListener('click', function (e) {
+      e.stopPropagation();
+      var i = ITEMS.findIndex(function (x) { return x.key === k; });
+      render(i, true);
+    });
+  });
+
+  document.querySelectorAll('.cat').forEach(function (c) {
+    c.addEventListener('click', function () {
+      var i = Number(c.dataset.index);
+      if (Number.isInteger(i) && i >= 0 && i < ITEMS.length) {
+        render(i, true);
+      }
+    });
+  });
+
+  document.getElementById('pPrev').addEventListener('click', function () { render((cur - 1 + ITEMS.length) % ITEMS.length, true); });
+  document.getElementById('pNext').addEventListener('click', function () { render((cur + 1) % ITEMS.length, true); });
+
+  render(0, false);
+
+  /* 展签上的缩放：作用于当前资料 */
+  function scaleCurrent(f) {
+    var el = els[ITEMS[cur].key];
+    var s = parseFloat(el.dataset.s || '1');
+    s = Math.max(0.8, Math.min(1.7, s * f));
+    el.dataset.s = s;
+    el.style.transform = (el.classList.contains('book-wrap') ? 'translateY(-14px) ' : '') + 'scale(' + s + ')';
+  }
+  document.getElementById('zIn').addEventListener('click', function () { scaleCurrent(1.15); ZY.setState('detail'); });
+  document.getElementById('zOut').addEventListener('click', function () { scaleCurrent(0.87); });
+  document.getElementById('zFit').addEventListener('click', function () {
+    var el = els[ITEMS[cur].key];
+    el.dataset.s = 1; el.style.transform = ''; cam.reset(); ZY.setState('back');
+    setTimeout(function () { ZY.setState('wide'); }, 700);
+  });
+  document.getElementById('lFav').addEventListener('click', function () {
+    this.classList.toggle('on');
+    this.lastChild.textContent = this.classList.contains('on') ? '已收藏' : '收藏资料';
+  });
+
+  document.getElementById('zoomIn').addEventListener('click', function () {
+    ZY.setState('push'); cam.zoom(cam.z + 0.2, { x: window.innerWidth * 0.46, y: window.innerHeight * 0.5 });
+    setTimeout(function () { if (cam.z > 1.3) ZY.setState('detail'); }, 900);
+  });
+  document.getElementById('zoomOut').addEventListener('click', function () {
+    ZY.setState('back'); cam.zoom(cam.z - 0.2);
+    setTimeout(function () { if (cam.z <= 1.04) ZY.setState('wide'); }, 900);
+  });
+  document.getElementById('resetCam').addEventListener('click', function () {
+    ZY.setState('back'); cam.reset();
+    setTimeout(function () { ZY.setState('wide'); }, 700);
+  });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { cam.reset(); ZY.setState('wide'); }
+    if (e.key === 'ArrowLeft') render((cur - 1 + ITEMS.length) % ITEMS.length, true);
+    if (e.key === 'ArrowRight') render((cur + 1) % ITEMS.length, true);
+  });
+
+  var h = parseInt((location.hash || '').replace('#', ''), 10);
+  if (!isNaN(h) && h >= 0 && h < ITEMS.length) setTimeout(function () { render(h, true); }, 400);
+})();
+</script>
+</body>
+</html>

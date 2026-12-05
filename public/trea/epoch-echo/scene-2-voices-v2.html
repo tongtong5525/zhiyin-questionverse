@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-trae-scene="2">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>众声回响 · 时代回声 — 知因</title>
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/zhiyin-responsive.css">
+<link rel="stylesheet" href="/trea/shared/journey-nav.css">
+<style>
+  /* ================= 场景二 · 众声回响 ================= */
+  .world{z-index:1;}
+
+  .hall-ring{position:absolute;left:54%;top:57%;width:0;height:0;}
+  .hall-svg{position:absolute;left:50%;top:50%;width:1300px;height:1300px;margin:-650px 0 0 -650px;pointer-events:none;}
+  .hall-svg .spin{transform-origin:50% 50%;animation:sweep 120s linear infinite;}
+  .hall-svg .spin.rev{animation-direction:reverse;animation-duration:180s;}
+
+  /* 声音装置 */
+  .device{
+    position:absolute;width:132px;height:132px;margin:-66px 0 0 -66px;
+    display:grid;place-items:center;cursor:pointer;
+    transition:filter .6s var(--ease-soft),transform .8s var(--ease-cine);
+  }
+  .device .disc{
+    position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle at 50% 46%,rgba(20,27,50,.92),rgba(8,12,24,.55) 62%,transparent 74%);
+    border:1px solid rgba(220,191,144,.18);
+    box-shadow:inset 0 1px 0 rgba(247,232,200,.10),0 18px 40px rgba(0,0,0,.5);
+    transition:all .6s var(--ease-soft);
+  }
+  .device .disc::after{
+    content:"";position:absolute;inset:-14px;border-radius:50%;
+    border:1px dashed rgba(220,191,144,.12);
+    opacity:0;transition:opacity .6s var(--ease-soft);
+  }
+  .device img{
+    position:relative;z-index:2;width:84px;height:84px;object-fit:contain;pointer-events:none;
+    filter:drop-shadow(0 10px 18px rgba(0,0,0,.66)) brightness(.94) saturate(.95);
+    transition:transform .6s var(--ease-cine),filter .5s var(--ease-soft);
+  }
+  .device .lbl{
+    position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);
+    white-space:nowrap;font-family:var(--serif);font-size:10px;letter-spacing:.22em;
+    color:rgba(242,236,225,.34);transition:all .5s var(--ease-soft);
+  }
+  .device:hover .disc{border-color:rgba(220,191,144,.42);box-shadow:0 0 40px rgba(220,191,144,.14),inset 0 1px 0 rgba(247,232,200,.18);}
+  .device:hover img{transform:translateY(-3px) scale(1.06);filter:drop-shadow(0 14px 24px rgba(0,0,0,.7)) brightness(1.08);}
+  .device:hover .lbl{color:rgba(247,232,200,.8);}
+  .device.on .disc{border-color:rgba(247,232,200,.6);background:radial-gradient(circle at 50% 44%,rgba(44,38,44,.95),rgba(12,16,30,.6) 62%,transparent 74%);
+    box-shadow:0 0 60px rgba(220,191,144,.22),inset 0 0 30px rgba(220,191,144,.10);}
+  .device.on .disc::after{opacity:1;animation:sweep 40s linear infinite;}
+  .device.on img{filter:drop-shadow(0 12px 26px rgba(0,0,0,.7)) drop-shadow(0 0 16px rgba(247,232,200,.3)) brightness(1.08);}
+  .device.on .lbl{color:var(--gold-hi);}
+
+  /* 中央装置 */
+  .centerpiece{
+    position:absolute;left:52%;top:55%;width:252px;height:300px;margin:-212px 0 0 -126px;
+    display:grid;place-items:center;cursor:pointer;z-index:20;
+    transition:filter .8s var(--ease-soft);
+  }
+  .centerpiece .halo{
+    position:absolute;inset:-10%;border-radius:50%;
+    background:radial-gradient(circle,rgba(220,191,144,.18),rgba(109,92,171,.10) 42%,transparent 70%);
+    animation:breathe 9s ease-in-out infinite;
+  }
+  .centerpiece .cp-img{width:100%;height:100%;object-fit:contain;position:relative;z-index:2;
+    filter:drop-shadow(0 30px 46px rgba(0,0,0,.8)) brightness(.96);}
+  .centerpiece .cp-label{
+    position:absolute;top:-24px;bottom:auto;left:50%;transform:translateX(-50%);white-space:nowrap;
+    font-family:var(--serif);font-size:10.5px;letter-spacing:.3em;color:rgba(220,191,144,.62);
+  }
+  .centerpiece:hover{filter:brightness(1.1);}
+
+  /* ---------- 标题 ---------- */
+  .stage-title{position:fixed;left:clamp(22px,3.4vw,58px);top:calc(var(--topbar) + 20px);z-index:20;max-width:390px;}
+  .stage-title h1{margin:14px 0 0;font-family:var(--serif);font-weight:200;font-size:clamp(25px,2.4vw,38px);
+    line-height:1.4;letter-spacing:.12em;color:var(--cream);text-shadow:0 8px 44px rgba(0,0,0,.7);}
+  .stage-title h1 em{font-style:normal;color:var(--gold-hi);}
+  .stage-title p{margin:14px 0 0;font-size:11.5px;line-height:2.05;letter-spacing:.15em;color:rgba(242,236,225,.56);max-width:300px;}
+  .stage-title .legend{
+    margin-top:20px;display:flex;gap:22px;align-items:center;
+    font-size:9px;letter-spacing:.22em;color:rgba(242,236,225,.30);
+  }
+  .stage-title .legend i{font-style:normal;display:inline-flex;align-items:center;gap:7px;}
+  .stage-title .legend i::before{content:"";width:4px;height:4px;border-radius:50%;background:rgba(220,191,144,.6);}
+
+  /* ---------- 观点面板 ---------- */
+  .voice-panel{
+    position:fixed;right:clamp(18px,2.4vw,40px);top:calc(var(--topbar) + 20px);bottom:148px;
+    width:clamp(330px,29vw,414px);z-index:26;display:flex;
+    opacity:0;transform:translateX(26px);pointer-events:none;
+    transition:all .75s var(--ease-cine);
+  }
+  .voice-panel.show{opacity:1;transform:none;pointer-events:auto;}
+  .vp-inner{flex:1;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(220,191,144,.3) transparent;}
+  .vp-inner::-webkit-scrollbar{width:5px;}
+  .vp-inner::-webkit-scrollbar-thumb{background:rgba(220,191,144,.28);border-radius:999px;}
+  .vp-head{flex:none;padding:20px 24px 16px;border-bottom:1px solid rgba(220,191,144,.12);}
+  .vp-type{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .vp-type .t{font-size:9.5px;letter-spacing:.28em;color:rgba(220,191,144,.72);}
+  .vp-nav{display:flex;align-items:center;gap:6px;}
+  .vp-nav button{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;
+    border:1px solid rgba(220,191,144,.18);color:rgba(242,236,225,.5);transition:all .4s var(--ease-soft);}
+  .vp-nav button:hover{color:var(--gold-hi);border-color:rgba(220,191,144,.5);}
+  .vp-nav svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:1.4;}
+  .vp-quote{
+    margin:18px 0 0;font-family:var(--serif);font-size:16.5px;line-height:1.95;letter-spacing:.06em;
+    color:var(--cream);text-align:justify;white-space:pre-wrap;overflow-wrap:anywhere;
+  }
+  .vp-quote.is-clamped{
+    display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:6;
+  }
+  .vp-read-more{
+    margin-top:10px;padding:0 0 3px;border-bottom:1px solid rgba(220,191,144,.34);
+    font-size:9.5px;letter-spacing:.18em;color:var(--gold);
+  }
+  .vp-read-more:hover{color:var(--gold-hi);}
+  .vp-read-more[hidden]{display:none;}
+  .vp-body{flex:none;min-height:0;overflow:visible;padding:18px 24px 8px;}
+  .vp-meta{display:flex;flex-direction:column;gap:0;margin-bottom:6px;}
+  .mrow{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid rgba(220,191,144,.08);}
+  .mrow .k{width:52px;flex:none;font-size:9px;letter-spacing:.18em;color:rgba(220,191,144,.55);padding-top:2px;}
+  .mrow .v{flex:1;font-size:11px;line-height:1.85;letter-spacing:.10em;color:rgba(242,236,225,.68);}
+  .mblock{padding:14px 0;border-bottom:1px solid rgba(220,191,144,.08);}
+  .mblock h5{margin:0 0 8px;font-size:9px;letter-spacing:.24em;color:rgba(220,191,144,.6);font-weight:400;}
+  .mblock p{margin:0;font-size:11px;line-height:2;letter-spacing:.10em;color:rgba(242,236,225,.56);text-align:justify;}
+  .vp-audio{display:flex;align-items:center;gap:16px;padding:14px 0 4px;}
+  .vp-audio .play{width:34px;height:34px;border-radius:50%;border:1px solid rgba(220,191,144,.34);
+    display:grid;place-items:center;flex:none;color:var(--gold);}
+  .vp-audio .play svg{width:11px;height:11px;fill:currentColor;stroke:none;}
+  .vp-audio .wave{flex:1;}
+  .vp-audio .stamp{font-size:8.5px;letter-spacing:.16em;color:rgba(242,236,225,.28);white-space:nowrap;}
+  .vp-foot{padding:12px 24px 16px;border-top:1px solid rgba(220,191,144,.12);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .vp-src{font-size:9px;letter-spacing:.13em;color:rgba(242,236,225,.32);line-height:1.8;flex:1;}
+  .vp-link{color:var(--gold);font-size:9.5px;letter-spacing:.16em;border-bottom:1px solid rgba(220,191,144,.3);padding-bottom:2px;white-space:nowrap;}
+  .vp-link[hidden]{display:none;}
+  .vp-pdf{color:var(--gold);font-size:9.5px;letter-spacing:.16em;border-bottom:1px solid rgba(220,191,144,.3);padding-bottom:2px;white-space:nowrap;}
+  .fav{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:999px;
+    border:1px solid rgba(220,191,144,.2);font-size:9.5px;letter-spacing:.16em;color:rgba(242,236,225,.55);
+    background:transparent;font-family:inherit;cursor:pointer;transition:all .4s var(--ease-soft);}
+  .fav svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.3;}
+  .fav:hover,.fav.on{color:var(--gold-hi);border-color:rgba(220,191,144,.5);background:rgba(220,191,144,.08);}
+  .fav.on svg{fill:rgba(247,232,200,.7);}
+
+  /* 未选择时的引导卡 */
+  .vp-empty{
+    position:fixed;right:clamp(18px,2.4vw,40px);top:calc(var(--topbar) + 20px);
+    width:clamp(330px,29vw,414px);z-index:24;padding:26px 24px;
+    transition:opacity .5s var(--ease-soft);
+  }
+  .vp-empty h3{margin:0 0 10px;font-family:var(--serif);font-weight:300;font-size:16px;letter-spacing:.24em;color:var(--cream);}
+  .vp-empty p{margin:0;font-size:11px;line-height:2.05;letter-spacing:.12em;color:rgba(242,236,225,.5);}
+  .vp-empty .row{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:9.5px;letter-spacing:.18em;color:rgba(220,191,144,.6);}
+  .vp-empty .row b{font-weight:400;color:rgba(247,232,200,.85);}
+
+  /* 来源索引 */
+  .voice-index{
+    position:fixed;left:clamp(22px,3.4vw,58px);bottom:44px;z-index:24;
+    display:flex;align-items:center;gap:0;flex-wrap:wrap;max-width:520px;
+  }
+  .voice-index button{
+    font-family:var(--serif);font-size:10px;letter-spacing:.2em;color:rgba(242,236,225,.3);
+    padding:4px 12px;position:relative;transition:color .4s;
+  }
+  .voice-index button:first-child{padding-left:0;}
+  .voice-index button+button::before{content:"";position:absolute;left:0;top:50%;width:1px;height:9px;
+    transform:translateY(-50%);background:rgba(220,191,144,.18);}
+  .voice-index button.on{color:var(--gold-hi);}
+  .voice-index button:hover{color:rgba(247,232,200,.8);}
+  .idx-label{font-size:8.5px;letter-spacing:.3em;color:rgba(242,236,225,.22);margin-right:16px;}
+
+  .next-cta{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:30;}
+  .stage-foot{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:20;
+    font-size:8.5px;letter-spacing:.28em;color:rgba(242,236,225,.2);white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<div class="space">
+  <canvas id="stars"></canvas>
+  <div class="nebula-veil"></div>
+</div>
+
+<div class="world" id="world">
+
+  <!-- 远景 -->
+  <div class="layer" style="--k:.2;--kz:.3">
+    <div style="position:absolute;left:58%;top:40%;width:1700px;height:1700px;margin:-850px 0 0 -850px;
+      border-radius:50%;border:1px solid rgba(220,191,144,.07);transform:rotate(-10deg) scaleY(.34)"></div>
+    <div style="position:absolute;left:58%;top:40%;width:1180px;height:1180px;margin:-590px 0 0 -590px;
+      border-radius:50%;border:1px solid rgba(154,138,203,.10);transform:rotate(-10deg) scaleY(.34)"></div>
+  </div>
+
+  <!-- 中景：环形声音展厅 -->
+  <div class="layer" style="--k:.5;--kz:.68">
+    <div class="hall-ring">
+      <svg class="hall-svg" viewBox="0 0 1300 1300">
+        <defs>
+          <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#e0b87e" stop-opacity=".16"/>
+            <stop offset=".42" stop-color="#6d5cab" stop-opacity=".10"/>
+            <stop offset="1" stop-color="#6d5cab" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="ringLine" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#dcbf90" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#dcbf90" stop-opacity=".42"/>
+            <stop offset="1" stop-color="#dcbf90" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <circle cx="650" cy="650" r="560" fill="url(#floorGlow)"/>
+        <g class="spin">
+          <ellipse cx="650" cy="650" rx="520" ry="190" fill="none" stroke="url(#ringLine)" stroke-width="1" stroke-dasharray="2 10"/>
+          <ellipse cx="650" cy="650" rx="440" ry="158" fill="none" stroke="rgba(220,191,144,.14)" stroke-width="1"/>
+        </g>
+        <g class="spin rev">
+          <ellipse cx="650" cy="650" rx="360" ry="126" fill="none" stroke="rgba(220,191,144,.10)" stroke-width="1" stroke-dasharray="1 14"/>
+        </g>
+        <ellipse cx="650" cy="650" rx="300" ry="104" fill="none" stroke="rgba(220,191,144,.16)" stroke-width="1"/>
+        <!-- 地面放射线 -->
+        <g stroke="rgba(220,191,144,.06)" stroke-width="1">
+          <line x1="650" y1="650" x2="90" y2="650"/><line x1="650" y1="650" x2="1210" y2="650"/>
+          <line x1="650" y1="650" x2="650" y2="120"/><line x1="650" y1="650" x2="650" y2="1180"/>
+          <line x1="650" y1="650" x2="240" y2="250"/><line x1="650" y1="650" x2="1060" y2="250"/>
+          <line x1="650" y1="650" x2="240" y2="1050"/><line x1="650" y1="650" x2="1060" y2="1050"/>
+        </g>
+        <!-- 中央光池 -->
+        <ellipse cx="650" cy="700" rx="210" ry="70" fill="rgba(232,178,108,.10)"/>
+        <ellipse cx="650" cy="700" rx="120" ry="40" fill="rgba(255,226,180,.14)"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 近景：装置 -->
+  <div class="layer" style="--k:.86;--kz:.94" id="deviceLayer">
+    <div class="hall-ring" id="ring"></div>
+
+    <!-- 中央留声机 -->
+    <div class="centerpiece" id="centerpiece">
+      <div class="halo"></div>
+      <img class="cp-img" src="assets/img/horn.webp" alt="黄铜号筒扬声器">
+      <span class="cp-label">中央扬声 · 点击收听众声</span>
+    </div>
+  </div>
+</div>
+
+<!-- 顶栏 -->
+<header class="topbar">
+  <div class="brand">
+    <div class="seal">知<br>因</div>
+    <div class="wordmark"><b>知因</b><span>ZHIYIN</span></div>
+    <div class="brand-rule"></div>
+    <div class="crumb">时代回声<i>›</i>众声回响</div>
+  </div>
+  <div class="steps">
+    <div class="step done"><span class="dot"></span><em>01</em><b>时空现场</b></div>
+    <span class="step-line"></span>
+    <div class="step on"><span class="dot"></span><em>02</em><b>众声回响</b></div>
+    <span class="step-line"></span>
+    <div class="step"><span class="dot"></span><em>03</em><b>时光档案</b></div>
+    <span class="step-line"></span>
+    <div class="step"><span class="dot"></span><em>04</em><b>历史留白</b></div>
+  </div>
+  <div class="brand" style="gap:10px">
+    <button class="ghost-btn" data-motion><b>减弱动效</b></button>
+    <button class="ghost-btn" data-open-nav>
+      <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>返回时代回声
+    </button>
+  </div>
+</header>
+
+<!-- 标题 -->
+<div class="stage-title">
+  <div class="eyebrow" data-reveal="0">Scene 02 · 众声回响</div>
+  <h1 data-reveal=".08">那个时代，<br><em>他们怎么看？</em></h1>
+  <p data-reveal=".16">每件声音装置对应一条本次检索来源；观点主题用于导航，作者立场仍以原文为准。</p>
+  <div class="legend" data-reveal=".22">
+    <i>点击装置</i><i>镜头推进</i><i>左右切换观点</i>
+  </div>
+</div>
+
+<!-- 观点面板 -->
+<aside class="voice-panel panel" id="voicePanel">
+  <div class="vp-inner">
+    <div class="vp-head">
+      <div class="vp-type">
+        <span class="t" id="vType">当事人 · 记述</span>
+        <span class="vp-nav">
+          <button id="vPrev" title="上一条"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button id="vNext" title="下一条"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </span>
+      </div>
+      <p class="vp-quote" id="vQuote"></p>
+      <button class="vp-read-more" id="vReadMore" type="button" aria-controls="vQuote" aria-expanded="false" hidden>展开完整原文</button>
+    </div>
+    <div class="vp-body">
+      <div class="vp-meta" id="vMeta"></div>
+      <div class="mblock">
+        <h5>当时的社会背景</h5>
+        <p id="vBg"></p>
+      </div>
+      <div class="mblock">
+        <h5>观点形成的原因</h5>
+        <p id="vWhy"></p>
+      </div>
+      <div class="vp-audio">
+        <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span>
+        <div class="wave" id="vWave"></div>
+        <span class="stamp" id="vAudioNote">无音频原件</span>
+      </div>
+    </div>
+    <div class="vp-foot">
+      <div class="vp-src" id="vSrc"></div>
+      <a class="vp-link" id="vLink" href="#" target="_blank" rel="noreferrer" hidden>原文 ↗</a>
+      <button class="fav" id="vFav" type="button" aria-pressed="false" aria-label="收藏当前观点"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.4 5.2 5.6.7-4.1 3.9 1 5.6-4.9-2.7-4.9 2.7 1-5.6L4 9.9l5.6-.7z"/></svg><span>收藏</span></button>
+    </div>
+  </div>
+</aside>
+
+<div class="vp-empty panel" id="vpEmpty">
+   <h3>正在同步当前问题的来源</h3>
+   <p>只有取得本次来源后，声音装置才会出现。页面不会回退到其他问题的固定讲述者。</p>
+   <div class="row"><b>当前展品 0 / 0</b><span>核验范围以原文为准</span></div>
+</div>
+
+<!-- 来源索引 -->
+<div class="voice-index" id="voiceIndex"><span class="idx-label">声音索引</span></div>
+
+<div class="stage-foot">滚轮缩放 · 拖动平移 · 点击装置推进镜头</div>
+<div class="next-cta">
+  <a class="pill-next" href="scene-3-archive-v2.html">下一场景 · 时光档案
+    <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
+  </a>
+</div>
+
+<div class="camera-ui">
+  <div class="states">
+    <span data-state="wide" class="on">全景</span>
+    <span data-state="push">推进</span>
+    <span data-state="detail">细节</span>
+    <span data-state="back">回位</span>
+  </div>
+  <div class="cam-btns" data-nocam>
+    <button id="zoomIn" title="推进"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8 11h6M11 8v6"/></svg></button>
+    <button id="zoomOut" title="拉远"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8 11h6"/></svg></button>
+    <span class="divider"></span>
+    <button id="resetCam" title="重置视角"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2.4 6.6"/><path d="M4 4v6h6"/></svg></button>
+  </div>
+  <div class="hint">CAMERA · 2.5D DOLLY</div>
+</div>
+
+<!-- 导航弹层 -->
+<div class="nav-scrim">
+  <div class="nav-card">
+    <button class="nav-close" data-close-nav aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h3>时代回声</h3>
+    <p class="sub">一个问题，不止一个答案 · 四个场景 · 同一条时间线</p>
+    <div class="nav-list">
+      <a class="nav-item" href="scene-1-time-v2.html"><span class="num">01</span><span><b>时空现场</b><i>回到问题发生的历史时期，看当时究竟发生了什么。</i></span></a>
+      <a class="nav-item here" href="scene-2-voices-v2.html"><span class="num">02</span><span><b>众声回响</b><i>同一时期，不同人群与媒体如何看待同一件事。</i></span></a>
+      <a class="nav-item" href="scene-3-archive-v2.html"><span class="num">03</span><span><b>时光档案</b><i>报纸、照片、文献与影像，构成可查证的证据链。</i></span></a>
+      <a class="nav-item" href="scene-4-blank-v2.html"><span class="num">04</span><span><b>历史留白</b><i>资料不全之处，是最值得继续追问的方向。</i></span></a>
+    </div>
+  </div>
+</div>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<script src="/trea/shared/journey-identity.js"></script>
+<script src="/trea/shared/epoch-safe.js"></script>
+<script src="assets/zhiyin-bridge.js"></script>
+<script src="assets/core.js"></script>
+<script src="/trea/shared/journey-nav.js" data-journey-stage="3"></script>
+<script>
+(function () {
+  ZY.boot({ stars: { density: 0.00017 } });
+
+  var world = document.getElementById('world');
+  var ring = document.getElementById('ring');
+  var cam = new ZY.Camera(world, { min: 1, max: 2.1 });
+
+
+  var runtime = window.ZYTraeData && window.ZYTraeData.scene2;
+  var pageParams = new URLSearchParams(location.search);
+  var favoriteKey = ZYIdentity.scopedKey(
+    'zhiyin.favorites',
+    ZYIdentity.normalizeQuestion(pageParams.get('q')),
+    pageParams.get('questionId') || ''
+  );
+
+  function readFavorites() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(favoriteKey) || '[]');
+      return Array.isArray(parsed)
+        ? parsed.filter(function (value) { return typeof value === 'string'; })
+        : [];
+    } catch {
+      return [];
+    }
+  }
+  var DATA =
+    runtime && Array.isArray(runtime.voices) && runtime.voices.length
+      ? runtime.voices
+      : [];
+  DATA = DATA.filter(function (item) {
+    return item && typeof item === 'object';
+  });
+  if (runtime) {
+    var stageLead = document.querySelector('.stage-title > p');
+    if (stageLead && runtime.lead) stageLead.textContent = runtime.lead;
+  }
+
+  /* 环形布置：保持同一空间轨道，并允许真实来源数量变化 */
+  var POS = DATA.map(function (_, i) {
+    if (DATA.length === 6) {
+      return [
+        { a: 152, r: 1.0 }, { a: 196, r: .97 }, { a: 225, r: 1.0 },
+        { a: 315, r: 1.0 }, { a: 344, r: .97 }, { a: 28, r: 1.0 }
+      ][i];
+    }
+    return { a: 152 + (i * 236) / DATA.length, r: i % 2 ? 0.97 : 1 };
+  });
+  var nodes = [];
+
+  DATA.forEach(function (d, i) {
+    var el = document.createElement('div');
+    var key = ['mic', 'gramophone', 'radio', 'phone', 'headphones', 'recorder']
+      .includes(d.key)
+      ? d.key
+      : 'mic';
+    var label = ZYSafe.text(d.label, '声音装置');
+    el.className = 'device';
+    el.dataset.nocam = '';
+    el.innerHTML = '<span class="disc"></span><img src="assets/img/' + key + '.webp" alt="' + ZYSafe.html(label) + '"><span class="lbl">' + ZYSafe.html(label) + '</span>';
+    el.addEventListener('click', function (e) { e.stopPropagation(); pick(i); });
+    ring.appendChild(el);
+    nodes.push(el);
+
+    var b = document.createElement('button');
+    b.textContent = ZYSafe.text(d.short, '未标注讲述者');
+    b.addEventListener('click', function () { pick(i); });
+    document.getElementById('voiceIndex').appendChild(b);
+  });
+
+  function layout() {
+    var W = window.innerWidth, H = window.innerHeight;
+    var rx = Math.min(W * 0.215, 340);
+    var ry = Math.min(H * 0.165, 150);
+    nodes.forEach(function (el, i) {
+      var p = POS[i];
+      var rad = p.a * Math.PI / 180;
+      var x = Math.cos(rad) * rx * p.r;
+      var y = Math.sin(rad) * ry * p.r;
+      var depth = (Math.sin(rad) + 1) / 2;      /* 0 后 → 1 前 */
+      var s = 0.84 + depth * 0.28;
+      var o = 0.74 + depth * 0.26;
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.style.transform = 'scale(' + s.toFixed(3) + ')';
+      el.style.opacity = o.toFixed(2);
+      el.style.zIndex = Math.round(depth * 10);
+    });
+  }
+  layout();
+  window.addEventListener('resize', layout);
+
+  /* 面板内容 */
+  var cur = -1;
+  var vType = document.getElementById('vType'), vQuote = document.getElementById('vQuote'),
+      vMeta = document.getElementById('vMeta'), vBg = document.getElementById('vBg'),
+      vWhy = document.getElementById('vWhy'), vSrc = document.getElementById('vSrc'),
+  vNote = document.getElementById('vAudioNote'), vWave = document.getElementById('vWave'),
+      vLink = document.getElementById('vLink'), vReadMore = document.getElementById('vReadMore'),
+      vFav = document.getElementById('vFav'),
+      panel = document.getElementById('voicePanel'), empty = document.getElementById('vpEmpty');
+
+  function syncVoiceFavorite() {
+    var d = DATA[cur];
+    var saved = Boolean(
+      d && d.id && readFavorites().includes('viewpoint:' + d.id)
+    );
+    vFav.classList.toggle('on', saved);
+    vFav.setAttribute('aria-pressed', String(saved));
+    vFav.setAttribute('aria-label', (saved ? '取消收藏观点：' : '收藏观点：') + ZYSafe.text(d && d.label, '当前观点'));
+    vFav.querySelector('span').textContent = saved ? '已收藏' : '收藏';
+  }
+
+  /* 波形（示意） */
+  vWave.innerHTML = Array.from({ length: 42 }).map(function (_, i) {
+    var h = 8 + Math.abs(Math.sin(i * 0.7)) * 22 + Math.abs(Math.cos(i * 1.7)) * 8;
+    return '<i style="height:' + h.toFixed(0) + 'px;animation-delay:' + (i * 0.06).toFixed(2) + 's;opacity:' + (0.35 + (i % 5) * 0.12).toFixed(2) + '"></i>';
+  }).join('');
+
+  function pick(i) {
+    if (!DATA.length) return;
+    cur = i;
+    var d = DATA[i];
+    if (!d) return;
+    var meta = Array.isArray(d.meta) ? d.meta : [];
+    nodes.forEach(function (n, k) { n.classList.toggle('on', k === i); });
+    document.querySelectorAll('.voice-index button').forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    vType.textContent = ZYSafe.text(d.type, '公开来源');
+    vQuote.textContent =
+      '“' + ZYSafe.text(d.quote, '当前来源未提供可展示摘要。') + '”';
+    vQuote.classList.remove('is-clamped');
+    var quoteLineHeight = parseFloat(getComputedStyle(vQuote).lineHeight) || 32;
+    var quoteIsLong = vQuote.scrollHeight > quoteLineHeight * 6.4;
+    vQuote.classList.toggle('is-clamped', quoteIsLong);
+    vReadMore.hidden = !quoteIsLong;
+    vReadMore.textContent = '展开完整原文';
+    vReadMore.setAttribute('aria-expanded', 'false');
+    vMeta.innerHTML = meta.map(function (m) {
+      var row = Array.isArray(m) ? m : [];
+      return '<div class="mrow"><span class="k">' +
+        ZYSafe.html(row[0]) +
+        '</span><span class="v">' +
+        ZYSafe.html(row[1]) +
+        '</span></div>';
+    }).join('');
+    vBg.textContent = ZYSafe.text(d.bg, '当前来源未提供背景说明。');
+    vWhy.textContent = ZYSafe.text(d.why, '当前来源未提供阅读提示。');
+    vSrc.textContent = ZYSafe.text(d.src, '来源信息待核验');
+    if (ZYSafe.text(d.url, '')) {
+      vLink.href = ZYSafe.text(d.url);
+      vLink.hidden = false;
+    } else {
+      vLink.removeAttribute('href');
+      vLink.hidden = true;
+    }
+    vNote.textContent = ZYSafe.text(d.audio, '无音频原件');
+    syncVoiceFavorite();
+    panel.classList.add('show');
+    empty.style.opacity = '0';
+    empty.style.pointerEvents = 'none';
+    ZY.setState('push');
+    cam.focus(nodes[i], 1.26, { x: -170, y: 20 });
+    setTimeout(function () { ZY.setState('detail'); }, 950);
+  }
+
+  vReadMore.addEventListener('click', function () {
+    var expanded = this.getAttribute('aria-expanded') === 'true';
+    vQuote.classList.toggle('is-clamped', expanded);
+    this.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+    this.textContent = expanded ? '展开完整原文' : '收起原文';
+  });
+
+  document.getElementById('vPrev').addEventListener('click', function () {
+    if (!DATA.length) return;
+    pick((cur - 1 + DATA.length) % DATA.length);
+  });
+  document.getElementById('vNext').addEventListener('click', function () {
+    if (!DATA.length) return;
+    pick((cur + 1) % DATA.length);
+  });
+  document.getElementById('vFav').addEventListener('click', function () {
+    var d = DATA[cur];
+    if (!d || !d.id) return;
+    var entry = 'viewpoint:' + d.id;
+    var favorites = readFavorites();
+    var index = favorites.indexOf(entry);
+    if (index >= 0) favorites.splice(index, 1);
+    else favorites.push(entry);
+    try {
+      localStorage.setItem(favoriteKey, JSON.stringify(favorites));
+    } catch {
+      return;
+    }
+    syncVoiceFavorite();
+  });
+
+  /* 中央装置：播放提示 */
+  document.getElementById('centerpiece').addEventListener('click', function (e) {
+    e.stopPropagation();
+    ZY.setState('push');
+    cam.focus(this, 1.4, { x: -120, y: 20 });
+    this.querySelector('.cp-label').textContent = '众声在这里汇合';
+    setTimeout(function () { ZY.setState('detail'); }, 900);
+  });
+
+  /* 镜头按钮 */
+  document.getElementById('zoomIn').addEventListener('click', function () {
+    ZY.setState('push');
+    cam.zoom(cam.z + 0.2, { x: window.innerWidth * 0.48, y: window.innerHeight * 0.55 });
+    setTimeout(function () { if (cam.z > 1.3) ZY.setState('detail'); }, 900);
+  });
+  document.getElementById('zoomOut').addEventListener('click', function () {
+    ZY.setState('back'); cam.zoom(cam.z - 0.2);
+    setTimeout(function () { if (cam.z <= 1.04) ZY.setState('wide'); }, 900);
+  });
+  document.getElementById('resetCam').addEventListener('click', function () {
+    ZY.setState('back'); cam.reset();
+    setTimeout(function () { ZY.setState('wide'); }, 700);
+  });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { cam.reset(); ZY.setState('wide'); }
+  });
+
+  /* 预览用：带哈希可直接展开某一条观点 */
+  var h = parseInt((location.hash || '').replace('#', ''), 10);
+  if (!isNaN(h) && h >= 0 && h < DATA.length) setTimeout(function () { pick(h); }, 400);
+})();
+</script>
+</body>
+</html>
