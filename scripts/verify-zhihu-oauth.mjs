@@ -10,7 +10,7 @@ const authorizeUrl = buildZhihuAuthorizeUrl(
   {
     appId: "200",
     redirectUri:
-      "https://zhiyin-questionverse-team.netlify.app/api/auth/zhihu/callback",
+      "https://zhiyin-questionverse-team.netlify.app/auth/callback",
     authorizeUrl: "https://openapi.zhihu.com/authorize",
   },
   "state-value",
@@ -21,7 +21,7 @@ assert.equal(authorizeUrl.searchParams.get("response_type"), "code");
 assert.equal(authorizeUrl.searchParams.get("state"), "state-value");
 assert.equal(
   authorizeUrl.searchParams.get("redirect_uri"),
-  "https://zhiyin-questionverse-team.netlify.app/api/auth/zhihu/callback",
+  "https://zhiyin-questionverse-team.netlify.app/auth/callback",
 );
 
 assert.equal(sanitizeZhihuOAuthReturnTo("/me?tab=records"), "/me?tab=records");

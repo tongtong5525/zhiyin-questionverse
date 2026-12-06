@@ -79,7 +79,12 @@ export function getZhihuOAuthConfig(): ZhihuOAuthConfig | null {
     if (process.env.NODE_ENV === "production" && redirect.protocol !== "https:") {
       return null;
     }
-    if (redirect.pathname !== "/api/auth/zhihu/callback") return null;
+    if (
+      redirect.pathname !== "/auth/callback" &&
+      redirect.pathname !== "/api/auth/zhihu/callback"
+    ) {
+      return null;
+    }
   } catch {
     return null;
   }

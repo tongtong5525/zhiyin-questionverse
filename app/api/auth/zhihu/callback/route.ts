@@ -25,7 +25,7 @@ function clearAttemptCookie(response: NextResponse, secure: boolean) {
     httpOnly: true,
     secure,
     sameSite: "lax",
-    path: "/api/auth/zhihu",
+    path: "/",
     maxAge: 0,
   });
 }

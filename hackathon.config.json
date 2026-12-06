@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "projectName": "知因",
+  "projectSlug": "zhiyin",
+  "oauth": {
+    "enabled": true,
+    "appId": "1389",
+    "redirectUri": "https://zhiyin-questionverse-team.netlify.app/auth/callback",
+    "credentialService": "zhihu-hackathon:zhiyin:questionverse",
+    "credentialAccount": "oauth-app-key"
+  },
+  "host": "127.0.0.1",
+  "port": 3000
+}

@@ -111,7 +111,7 @@ ZHIHU_ACCESS_SECRET
 在知乎黑客松项目页登记以下回调地址：
 
 ```text
-https://zhiyin-questionverse-team.netlify.app/api/auth/zhihu/callback
+https://zhiyin-questionverse-team.netlify.app/auth/callback
 ```
 
 然后在服务端环境配置：
@@ -119,7 +119,7 @@ https://zhiyin-questionverse-team.netlify.app/api/auth/zhihu/callback
 ```text
 ZHIHU_OAUTH_APP_ID=
 ZHIHU_OAUTH_APP_KEY=
-ZHIHU_OAUTH_REDIRECT_URI=https://zhiyin-questionverse-team.netlify.app/api/auth/zhihu/callback
+ZHIHU_OAUTH_REDIRECT_URI=https://zhiyin-questionverse-team.netlify.app/auth/callback
 ZHIHU_OAUTH_TOKEN_ENCRYPTION_KEY=
 ```
 

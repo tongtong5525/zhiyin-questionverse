@@ -58,7 +58,7 @@ export async function GET(request: NextRequest) {
     httpOnly: true,
     secure: request.nextUrl.protocol === "https:",
     sameSite: "lax",
-    path: "/api/auth/zhihu",
+    path: "/",
     maxAge: ZHIHU_OAUTH_ATTEMPT_SECONDS,
     priority: "high",
   });
