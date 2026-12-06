@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import {
   ZHIHU_OAUTH_ATTEMPT_COOKIE,
@@ -39,6 +39,7 @@ function loginError(request: NextRequest, code: string) {
   return response;
 }
 export async function GET(request: NextRequest) {
+  await connection();
   const config = getZhihuOAuthConfig();
   if (!config) return loginError(request, "not_configured");
 

@@ -1,11 +1,12 @@
 import type { NextRequest } from "next/server";
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import {
   ZHIHU_OAUTH_SESSION_COOKIE,
   revokeZhihuOAuthSession,
 } from "@/lib/zhihu-oauth-service";
 
 export async function POST(request: NextRequest) {
+  await connection();
   const origin = request.headers.get("origin");
   if (origin && origin !== request.nextUrl.origin) {
     return NextResponse.json(
