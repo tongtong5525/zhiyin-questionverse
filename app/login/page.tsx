@@ -78,13 +78,13 @@ async function LoginContent({ searchParams, configured }: LoginContentProps) {
             <span aria-hidden="true">→</span>
           </Link>
         ) : configured ? (
-          <Link
+          <a
             className="login-primary"
             href="/api/auth/zhihu/start?returnTo=/me"
           >
             使用知乎账号继续
             <span aria-hidden="true">→</span>
-          </Link>
+          </a>
         ) : (
           <span className="login-primary is-disabled" aria-disabled="true">
             知乎登录正在配置中

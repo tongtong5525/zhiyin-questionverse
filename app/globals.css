@@ -12935,7 +12935,7 @@ body:has(.me-page) .site-footer {
 
 .notifications-page {
   min-height: 100vh;
-  padding: 24px 0 100px;
+  padding: 18px 0 80px;
   color: #f0e8dc;
   background:
     radial-gradient(circle at 80% 7%, rgba(106, 76, 142, 0.2), transparent 30rem),
@@ -12949,12 +12949,12 @@ body:has(.notifications-page) .site-footer {
 }
 
 .notification-shell {
-  padding-top: 12px;
+  padding-top: 0;
 }
 
 .notification-hero {
-  min-height: 380px;
-  padding: 55px 0 44px;
+  min-height: 0;
+  padding: 20px 0 28px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 170px;
   gap: 50px;
@@ -12967,26 +12967,18 @@ body:has(.notifications-page) .site-footer {
 }
 
 .notification-hero h1 {
-  margin: 20px 0 17px;
+  margin: 18px 0 0;
   font-family: var(--serif);
-  font-size: clamp(51px, 6.5vw, 84px);
-  font-weight: 430;
-  line-height: 1.06;
-  letter-spacing: -0.065em;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 420;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
 }
 
 .notification-hero h1 span {
   display: block;
   color: #e8c98f;
   font-style: italic;
-}
-
-.notification-hero p {
-  max-width: 690px;
-  margin: 0;
-  color: rgba(234, 224, 209, 0.72);
-  font-size: 13px;
-  line-height: 1.85;
 }
 
 .notification-count {
@@ -13116,12 +13108,12 @@ body:has(.notifications-page) .site-footer {
 
 @media (max-width: 760px) {
   .notifications-page {
-    padding-top: 12px;
+    padding-top: 8px;
   }
 
   .notification-hero {
-    min-height: 360px;
-    padding-top: 42px;
+    min-height: 0;
+    padding-top: 20px;
     grid-template-columns: 1fr;
     gap: 28px;
   }

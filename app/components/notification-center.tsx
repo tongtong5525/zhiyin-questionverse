@@ -58,10 +58,6 @@ export function NotificationCenter() {
             问题变化，
             <span>会在这里亮起。</span>
           </h1>
-          <p>
-            这里只显示你主动关注的后续。收藏和点赞不会产生消息，
-            检查失败也不会被伪装成“没有变化”。
-          </p>
         </div>
         <div className="notification-count">
           <strong>{loading ? "—" : updated.length}</strong>

@@ -195,6 +195,25 @@ body:has(> .login-page) {
   color: #f5dfb4;
 }
 
+body:has(> .login-page) > .site-footer {
+  border-top-color: rgba(222, 195, 139, 0.18);
+  background: #050817;
+}
+
+body:has(> .login-page) .site-footer .brand-copy strong {
+  color: #f5eee2;
+}
+
+body:has(> .login-page) .site-footer-inner > p {
+  color: rgba(239, 234, 223, 0.8);
+  font-size: 14px;
+}
+
+body:has(> .login-page) .site-footer-inner > div {
+  color: rgba(229, 225, 238, 0.66);
+  font-size: 12.5px;
+}
+
 @media (max-width: 520px) {
   .login-page {
     min-height: calc(100svh - 66px);
