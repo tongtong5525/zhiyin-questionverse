@@ -109,6 +109,17 @@ body:has(> .login-page) {
   line-height: 1.7;
 }
 
+.login-connected {
+  margin: 24px 0 0;
+  padding: 12px 15px;
+  border: 1px solid rgba(207, 188, 137, 0.3);
+  border-radius: 12px;
+  color: #f0dca9;
+  background: rgba(111, 91, 42, 0.2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
 .login-primary {
   width: 100%;
   min-height: 52px;

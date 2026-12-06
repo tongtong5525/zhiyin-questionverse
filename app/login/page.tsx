@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { Suspense } from "react";
-import { isZhihuOAuthConfigured } from "@/lib/zhihu-oauth-service";
+import {
+  ZHIHU_OAUTH_SESSION_COOKIE,
+  getZhihuOAuthSession,
+  isZhihuOAuthConfigured,
+} from "@/lib/zhihu-oauth-service";
 import { Brand } from "@/app/components/brand";
 import "./login.css";
 
@@ -42,6 +47,11 @@ async function LoginContent({ searchParams, configured }: LoginContentProps) {
     ? params.error[0]
     : params.error;
   const error = errorParam ? errorMessages[errorParam] : "";
+  const cookieStore = await cookies();
+  const session = await getZhihuOAuthSession(
+    cookieStore.get(ZHIHU_OAUTH_SESSION_COOKIE)?.value,
+  );
+  const authenticated = session.ok && session.authenticated;
   return (
     <section className="login-panel" aria-labelledby="login-title">
         <Brand compact />
@@ -52,13 +62,22 @@ async function LoginContent({ searchParams, configured }: LoginContentProps) {
           凭证只保存在服务端，浏览器仅持有知因自己的随机会话标识。
         </p>
 
-        {error && (
+        {authenticated ? (
+          <p className="login-connected" role="status">
+            已连接知乎账号：{session.profile.fullname}
+          </p>
+        ) : error ? (
           <p className="login-notice" role="status">
             {error}
           </p>
-        )}
+        ) : null}
 
-        {configured ? (
+        {authenticated ? (
+          <Link className="login-primary" href="/me">
+            进入我的观测站
+            <span aria-hidden="true">→</span>
+          </Link>
+        ) : configured ? (
           <Link
             className="login-primary"
             href="/api/auth/zhihu/start?returnTo=/me"
