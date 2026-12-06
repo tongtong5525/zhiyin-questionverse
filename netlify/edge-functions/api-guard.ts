@@ -69,6 +69,9 @@ const rules: Record<string, RateRule | MethodRateRules> = {
   "/api/auth/zhihu/session": {
     GET: { limit: 60, windowSeconds: 60 },
   },
+  "/api/oauth/status": {
+    GET: { limit: 60, windowSeconds: 60 },
+  },
   "/api/auth/zhihu/logout": {
     POST: { limit: 10, windowSeconds: 60 },
   },
@@ -208,6 +211,7 @@ export const config = {
     "/api/auth/zhihu/callback",
     "/auth/callback",
     "/api/auth/zhihu/session",
+    "/api/oauth/status",
     "/api/auth/zhihu/logout",
   ],
 };

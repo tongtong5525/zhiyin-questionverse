@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "check": "eslint && tsc --noEmit",
+    "test": "npm run verify:oauth",
     "verify:oauth": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/verify-zhihu-oauth.mjs"
   },
   "dependencies": {
