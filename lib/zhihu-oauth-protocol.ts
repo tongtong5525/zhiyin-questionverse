@@ -116,7 +116,9 @@ export function parseZhihuOAuthUserPayload(
     uid,
     hashId: readString(data, "hash_id"),
     fullname: fullname.slice(0, 80),
-    avatarUrl: /^https:\/\//i.test(avatarUrl) ? avatarUrl : null,
+    avatarUrl: /^https:\/\/(?:[a-z0-9-]+\.)*zhimg\.com\//i.test(avatarUrl)
+      ? avatarUrl
+      : null,
     headline: readString(data, "headline").slice(0, 240),
     profileUrl: /^https:\/\/openapi\.zhihu\.com\//i.test(profileUrl)
       ? profileUrl

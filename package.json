@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "verify:oauth": "node --experimental-strip-types scripts/verify-zhihu-oauth.mjs"
+    "verify:oauth": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/verify-zhihu-oauth.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "^11.1.9",

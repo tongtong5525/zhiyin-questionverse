@@ -50,6 +50,16 @@ assert.equal(profile.uid, "123456789012345678");
 assert.equal(profile.hashId, "hash-user");
 assert.equal(profile.fullname, "测试用户");
 assert.equal(profile.avatarUrl, "https://picx.zhimg.com/avatar.jpg");
+assert.equal(
+  parseZhihuOAuthUserPayload(
+    JSON.stringify({
+      uid: "123456789012345678",
+      fullname: "测试用户",
+      avatar_path: "https://evil.example/avatar.jpg",
+    }),
+  ).avatarUrl,
+  null,
+);
 assert.throws(() =>
   parseZhihuOAuthUserPayload(
     JSON.stringify({ code: 404, data: "User don't exist" }),

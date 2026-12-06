@@ -38,7 +38,6 @@ function loginError(request: NextRequest, code: string) {
   response.headers.set("Cache-Control", "no-store");
   return response;
 }
-
 export async function GET(request: NextRequest) {
   const config = getZhihuOAuthConfig();
   if (!config) return loginError(request, "not_configured");

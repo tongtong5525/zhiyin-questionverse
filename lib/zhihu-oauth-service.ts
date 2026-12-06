@@ -373,7 +373,7 @@ export async function getZhihuOAuthSession(
 export async function revokeZhihuOAuthSession(sessionId: string | null) {
   if (!sessionId) return;
   const supabase = getSupabaseAdmin();
-  if (!supabase) return;
+  if (!supabase) throw new Error("ZHIHU_OAUTH_SESSION_STORE_UNAVAILABLE");
 
   const { error } = await supabase
     .from("zhihu_oauth_sessions")

@@ -123,6 +123,8 @@ ZHIHU_OAUTH_REDIRECT_URI=https://zhiyin-questionverse-team.netlify.app/api/auth/
 ZHIHU_OAUTH_TOKEN_ENCRYPTION_KEY=
 ```
 
+App ID 和 App Key 在项目广场发布作品后，通过“编辑项目 → 查看分配的三方应用的 App id 和 key”领取。用于验收的知乎账号必须绑定手机号并完成实名认证。
+
 `ZHIHU_OAUTH_TOKEN_ENCRYPTION_KEY` 可使用 32 字节随机值：
 
 ```powershell
