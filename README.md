@@ -48,6 +48,7 @@
 - 72 个正式主题问题与来源驱动的问题探索入口。
 - 支持桌面和手机的六阶段空间化交互与统一阶段导航。
 - 问题关注、来源变化快照、收藏、个人观点和探索记录。
+- 知乎 OAuth 登录、服务端会话、加密 Token 存储和退出登录。
 - 完成完整探索后进入粒子成长树，记录个人认知轨迹。
 - 对鉴权、限流、额度、超时、空结果、无变化和失败状态分别建模。
 - 支持键盘操作与减少动态效果偏好。
@@ -104,6 +105,37 @@ ZHIHU_ACCESS_SECRET
 ```
 
 所有凭证只放在服务端环境变量中。不要提交 `.env.local`、访问令牌或 Service Role Key。
+
+### 知乎 OAuth 登录
+
+在知乎黑客松项目页登记以下回调地址：
+
+```text
+https://zhiyin-questionverse-team.netlify.app/api/auth/zhihu/callback
+```
+
+然后在服务端环境配置：
+
+```text
+ZHIHU_OAUTH_APP_ID=
+ZHIHU_OAUTH_APP_KEY=
+ZHIHU_OAUTH_REDIRECT_URI=https://zhiyin-questionverse-team.netlify.app/api/auth/zhihu/callback
+ZHIHU_OAUTH_TOKEN_ENCRYPTION_KEY=
+```
+
+`ZHIHU_OAUTH_TOKEN_ENCRYPTION_KEY` 可使用 32 字节随机值：
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+
+登录使用知乎授权码模式。浏览器只持有 `HttpOnly` 应用会话 Cookie；App Key
+和知乎 OAuth Token 只进入服务端，Token 在 Supabase 中使用 AES-256-GCM
+加密。上线前需先执行 `supabase/migrations/004_zhihu_oauth.sql`。
+
+知乎当前回调协议可能不返回 `state`。实现会在知乎返回时严格校验，并使用
+短时、单次、绑定浏览器的登录尝试记录；如果平台后续支持 `state`，应将其
+升级为强制校验。
 
 健康检查：
 

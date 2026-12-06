@@ -1,4 +1,5 @@
 import { getZhihuProviderStatus } from "@/lib/zhihu-cli";
+import { isZhihuOAuthConfigured } from "@/lib/zhihu-oauth-service";
 
 export function GET() {
   const supabaseConfigured = Boolean(
@@ -16,6 +17,7 @@ export function GET() {
         supabaseConfigured,
         zhihuCliAvailable: zhihu.cliAvailable,
         zhihuHttpCredentialConfigured: zhihu.httpCredentialConfigured,
+        zhihuOAuthConfigured: isZhihuOAuthConfigured(),
       },
       timestamp: new Date().toISOString(),
     },

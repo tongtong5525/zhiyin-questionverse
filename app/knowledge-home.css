@@ -130,6 +130,150 @@ body:has(> .knowledge-home:not([style*="display: none"])) .site-footer {
   stroke-linejoin: round;
 }
 
+.zhihu-account-skeleton {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(222, 195, 139, 0.16);
+  border-radius: 50%;
+  background: rgba(30, 38, 78, 0.46);
+}
+
+.zhihu-login-link {
+  min-height: 44px;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid rgba(222, 195, 139, 0.28);
+  border-radius: 999px;
+  color: #ecd4a9;
+  background: rgba(26, 34, 69, 0.46);
+  font-size: 12px;
+  white-space: nowrap;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.zhihu-login-link:hover {
+  border-color: rgba(239, 209, 153, 0.58);
+  background: rgba(40, 48, 91, 0.7);
+}
+
+.zhihu-login-link svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.zhihu-account-control {
+  position: relative;
+}
+
+.zhihu-account-button {
+  padding: 0;
+  cursor: pointer;
+}
+
+.zhihu-account-avatar {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(198, 192, 232, 0.18);
+  border-radius: 50%;
+  color: #f5dfb4;
+  background: rgba(91, 83, 143, 0.45);
+  background-position: center;
+  background-size: cover;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.zhihu-account-popover {
+  position: absolute;
+  z-index: 90;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 264px;
+  padding: 12px;
+  border: 1px solid rgba(222, 195, 139, 0.28);
+  border-radius: 18px;
+  color: #f1ece2;
+  background: rgba(10, 16, 40, 0.96);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(20px);
+}
+
+.zhihu-account-summary {
+  padding: 5px 7px 13px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-bottom: 1px solid rgba(213, 207, 236, 0.12);
+}
+
+.zhihu-account-summary .zhihu-account-avatar {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+}
+
+.zhihu-account-summary div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.zhihu-account-summary strong,
+.zhihu-account-summary span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zhihu-account-summary strong {
+  font-size: 13px;
+}
+
+.zhihu-account-summary div span {
+  color: rgba(221, 217, 233, 0.58);
+  font-size: 11px;
+}
+
+.zhihu-account-popover > a,
+.zhihu-account-popover > button {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: 9px;
+  color: rgba(240, 233, 220, 0.78);
+  background: transparent;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.zhihu-account-popover > a:hover,
+.zhihu-account-popover > button:hover {
+  color: #fff5df;
+  background: rgba(226, 199, 143, 0.08);
+}
+
+.zhihu-account-popover > button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
 .skip-link {
   position: fixed;
   z-index: 130;
@@ -1641,7 +1785,7 @@ body:has(> .knowledge-home:not([style*="display: none"])) :focus-visible {
   }
 
   .site-header-cosmic .header-meta {
-    display: none;
+    display: flex;
   }
 
   .discovery-hero {

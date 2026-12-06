@@ -5,7 +5,8 @@
    `migrations/001_initial_schema.sql`.
 3. Run `migrations/002_seed_curated_question.sql` to seed the first exhibition.
 4. Run `migrations/003_magic_garden.sql` before enabling `/garden`.
-5. Add the project URL and server secret key to the server environment:
+5. Run `migrations/004_zhihu_oauth.sql` before enabling Zhihu OAuth login.
+6. Add the project URL and server secret key to the server environment:
 
 ```text
 SUPABASE_URL=
@@ -23,3 +24,7 @@ visitor identifier.
 `garden_explorations` follows the same rule. Each row represents one completed
 exploration run for one anonymous visitor. The unique key
 `(visitor_id, run_id)` makes completion and growth claiming idempotent.
+
+The three `zhihu_oauth_*` tables are also server-only. OAuth attempts are
+short-lived and single-use, browser session identifiers are stored as SHA-256
+hashes, and Zhihu access tokens are encrypted with AES-256-GCM before storage.

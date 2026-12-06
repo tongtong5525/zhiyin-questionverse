@@ -7,6 +7,7 @@ import { appendJourneyQuestion } from "@/lib/journey-query";
 import { journeyStages, type JourneyStageId } from "@/lib/journey-stages";
 import { questionStorageKey } from "@/lib/question-identity";
 import { Brand } from "./brand";
+import { ZhihuAccountControl } from "./zhihu-account-control";
 
 const navItems = [
   { href: "/", label: "首页" },
@@ -160,19 +161,7 @@ export function SiteHeader() {
             </svg>
             <span>通知</span>
           </Link>
-          <Link
-            className="header-profile"
-            href="/me"
-            aria-label="进入我的探索"
-          >
-            <span aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="8" r="3.2" />
-                <path d="M5.5 19c.8-3.5 3-5.3 6.5-5.3s5.7 1.8 6.5 5.3" />
-                <circle cx="18.4" cy="5.8" r="1.2" />
-              </svg>
-            </span>
-          </Link>
+          <ZhihuAccountControl />
         </div>
       </div>
     </header>

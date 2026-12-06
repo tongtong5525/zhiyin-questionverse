@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "verify:oauth": "node --experimental-strip-types scripts/verify-zhihu-oauth.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "^11.1.9",

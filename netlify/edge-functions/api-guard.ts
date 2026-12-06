@@ -57,6 +57,18 @@ const rules: Record<string, RateRule | MethodRateRules> = {
   "/api/garden/growth": {
     POST: { limit: 30, windowSeconds: 60 },
   },
+  "/api/auth/zhihu/start": {
+    GET: { limit: 10, windowSeconds: 60 },
+  },
+  "/api/auth/zhihu/callback": {
+    GET: { limit: 10, windowSeconds: 60 },
+  },
+  "/api/auth/zhihu/session": {
+    GET: { limit: 60, windowSeconds: 60 },
+  },
+  "/api/auth/zhihu/logout": {
+    POST: { limit: 10, windowSeconds: 60 },
+  },
 };
 
 function getRule(pathname: string, method: string) {
@@ -189,5 +201,9 @@ export const config = {
     "/api/garden",
     "/api/garden/completions",
     "/api/garden/growth",
+    "/api/auth/zhihu/start",
+    "/api/auth/zhihu/callback",
+    "/api/auth/zhihu/session",
+    "/api/auth/zhihu/logout",
   ],
 };
